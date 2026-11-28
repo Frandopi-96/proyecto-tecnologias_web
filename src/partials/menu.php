@@ -24,6 +24,7 @@ $opciones_menu = [
     ["action" => "login_user", "texto" => "Iniciar sesión",  "nivel" => "anonimo"],
 
     // Cliente (y gestor)
+    ["action" => "form_compra", "texto" => "Comprar entradas", "nivel" => "logueado"],
 
     // Solo gestor
     ["action" => "listado_clientes", "texto" => "Clientes", "nivel" => "gestor"],
