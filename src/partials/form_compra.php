@@ -12,7 +12,7 @@
  * - Si PHP encuentra errores, se vuelve a mostrar con el acto y la cantidad escritos,
  *   escapados con htmlspecialchars (Tema 2). La firma hay que repetirla.
  *
- * @author Iker
+ * @author Iker (persona C)
  */
 ?>
 <section class="form-compra" aria-labelledby="titulo-compra">
@@ -28,7 +28,7 @@
                 <option value="">Elige un acto</option>
 <?php foreach ($actos as $acto):
     $precio = $acto["precio"] > 0 ? number_format($acto["precio"], 2, ",", ".") . " €" : "entrada libre";
-    $plazas = $acto["libres"] > 0 ? "": "(agotado)";
+    $plazas = $acto["libres"] > 0 ? "" : " (agotado)";
     $texto  = $acto["titulo"] . " · " . date("j/n/Y, H:i", strtotime($acto["fecha"])) . " h · "
             . $acto["lugar"] . " · " . $precio . $plazas;
 ?>
