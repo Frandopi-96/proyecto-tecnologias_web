@@ -152,7 +152,8 @@
 <section aria-labelledby="cookies">
     <h2 id="cookies">4. Cookies</h2>
     <p>El portal usa una cookie de sesión (<code>PORTALCULTURAL</code>) para saber que has iniciado
-        sesión y una cookie para recordar tus preferencias. Toda la información está en la
-        <!-- PENDIENTE: confirmar con D el nombre de la action de su página de cookies -->
-        <a href="portal.php?action=cookies">política de cookies</a>.</p>
+        sesión y otra (<code>cookies_aceptadas</code>) para recordar que has aceptado el aviso de cookies.
+        Tus preferencias de apariencia (tema y tamaño del texto) se guardan en el
+        <code>localStorage</code> de tu navegador y no se envían al servidor. Toda la información
+        está en la <a href="portal.php?action=cookies">política de cookies</a>.</p>
 </section>

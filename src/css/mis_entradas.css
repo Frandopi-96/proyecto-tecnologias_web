@@ -1,0 +1,36 @@
+/*
+ * Estilos de Mis entradas (persona C). La tabla ya tiene el estilo común de
+ * css/estilo.css; aquí solo lo propio de esta página. Usa las variables de
+ * estilo.css, así que también funciona con el tema oscuro y con rem.
+ *
+ * @author Iker (persona C)
+ */
+
+.mis-entradas table {
+    max-width: 60rem;
+}
+
+/* Número de entradas y total alineados a la derecha, como en una factura */
+.mis-entradas td:nth-child(4),
+.mis-entradas td:nth-child(5),
+.mis-entradas th:nth-child(4),
+.mis-entradas th:nth-child(5) {
+    text-align: right;
+}
+
+/* Actos ya celebrados: en gris, para que destaquen los próximos */
+.mis-entradas tr.celebrado {
+    color: var(--color-texto-suave);
+}
+
+.mis-entradas small {
+    font-style: italic;
+}
+
+/* En móvil la tabla se desplaza en horizontal en lugar de salirse */
+@media (max-width: 40em) {
+    .mis-entradas table {
+        display: block;
+        overflow-x: auto;
+    }
+}
