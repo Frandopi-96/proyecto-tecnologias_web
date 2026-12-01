@@ -19,7 +19,7 @@
  *
  * Se carga en el <head> con defer: cuando se ejecuta, el DOM ya existe.
  *
- * Autor: Iker (persona C)
+ * @author Iker (persona C)
  */
 
 const form = document.querySelector("#form_compra");
