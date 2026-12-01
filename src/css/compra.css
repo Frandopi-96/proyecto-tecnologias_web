@@ -1,0 +1,85 @@
+/*
+ * Estilos del formulario de compra de entradas con firma (persona C).
+ * Usa las variables de css/estilo.css, así que también funciona con el tema
+ * oscuro (css/tema-oscuro.css) y con el tamaño de texto elegido en el perfil (rem).
+ *
+ * @author Iker (persona C)
+ */
+
+.form-compra form {
+    max-width: 32rem;
+}
+
+.form-compra form > p {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 1rem;
+}
+
+.form-compra select {
+    max-width: 100%;
+}
+
+.form-compra input[type="number"] {
+    max-width: 8rem;
+}
+
+.form-compra small {
+    color: var(--color-texto-suave);
+}
+
+/* Mensaje de error junto al campo (lo escribe js/compra.js) */
+.form-compra .error-campo {
+    color: var(--color-error);
+    min-height: 1.2em;
+}
+
+/* Campo marcado como incorrecto */
+.form-compra [aria-invalid="true"] {
+    border: 2px solid var(--color-error);
+}
+
+/* Total a pagar */
+.form-compra .total {
+    flex-direction: row;
+    gap: 0.4rem;
+    align-items: baseline;
+    font-size: 1.2rem;
+}
+
+.form-compra .total output {
+    font-family: var(--fuente-titulos);
+    font-weight: 800;
+}
+
+/* ---------- Firma ---------- */
+.form-compra .firma {
+    margin: 0 0 1rem;
+    padding: 0.8rem 1rem 0.5rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background: var(--color-superficie);
+}
+
+.form-compra .firma legend {
+    font-weight: 600;
+    padding: 0 0.3rem;
+}
+
+.form-compra .firma p {
+    margin: 0 0 0.6rem;
+}
+
+/* El canvas se encoge en pantallas estrechas; compra.js corrige la posición del ratón.
+ * Fondo blanco en los dos temas: la firma es un documento en papel */
+.form-compra canvas {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin-bottom: 0.6rem;
+    background: #ffffff;
+    border: 2px dashed var(--color-borde-campo);
+    border-radius: var(--radio);
+    cursor: crosshair;
+}

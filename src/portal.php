@@ -54,8 +54,10 @@ $permisos = [
     "exit"       => "logueado",
     "listado_clientes" => "gestor",
     "perfil"       => "logueado",
+    // Parte C: compra de entradas
+    "form_compra" => "logueado",
+    "comprar"     => "logueado",
     // Cada parte añade aquí sus acciones, p. ej.:
-    // "form_compra" => "logueado",
     // "form_acto"   => "gestor",
 ];
 if (array_key_exists($action, $permisos) && !tiene_acceso($permisos[$action])) {
@@ -115,6 +117,13 @@ switch ($action) {
         $central = "/partials/form_perfil.php";
         array_push($js, "js/perfil.js");
         array_push($css, "css/usuarios.css");
+        break;
+    case "form_compra":        // formulario de compra de entradas con firma (persona C)
+    case "comprar":            // procesa la compra (POST)
+        require_once(dirname(__FILE__) . "/compra.php");   // carga los actos y, si es POST, compra
+        $central = "/partials/form_compra.php";
+        array_push($js, "js/compra.js");
+        array_push($css, "css/compra.css");
         break;
     case "politica_legal":     // página estática para todos (persona C)
         $central = "/partials/politica_legal.php";
