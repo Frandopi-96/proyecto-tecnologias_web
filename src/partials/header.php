@@ -29,6 +29,8 @@ $usuario_body = $_SESSION["user"] ?? "";
     <title>Portal de actos culturales</title>
     <link rel="stylesheet" href="css/estilo.css">
     <link rel="stylesheet" href="css/tema-oscuro.css">
+    <link rel="stylesheet" href="css/cookies.css">
+    <script src="js/cookies.js" defer></script>
 <?php foreach ($css as $hoja): ?>
     <link rel="stylesheet" href="<?php print(htmlspecialchars($hoja)); ?>">
 <?php endforeach; ?>
