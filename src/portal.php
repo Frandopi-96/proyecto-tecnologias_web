@@ -119,6 +119,9 @@ switch ($action) {
     case "politica_legal":     // página estática para todos (persona C)
         $central = "/partials/politica_legal.php";
         break;
+    case "cookies":
+        $central = "/partials/cookies.php";
+        break;
     default:
         array_push($error_msg, "Opción no correcta");
         $central = "/partials/home.php";
