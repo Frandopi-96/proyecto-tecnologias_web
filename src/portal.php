@@ -54,9 +54,10 @@ $permisos = [
     "exit"       => "logueado",
     "listado_clientes" => "gestor",
     "perfil"       => "logueado",
-    // Parte C: compra de entradas
+    // Parte C: compra de entradas y Mis entradas
     "form_compra" => "logueado",
     "comprar"     => "logueado",
+    "mis_entradas" => "logueado",
     // Cada parte añade aquí sus acciones, p. ej.:
     // "form_acto"   => "gestor",
 ];
@@ -124,6 +125,11 @@ switch ($action) {
         $central = "/partials/form_compra.php";
         array_push($js, "js/compra.js");
         array_push($css, "css/compra.css");
+        break;
+    case "mis_entradas":       // Mis entradas: la tabla la rellena js/mis_entradas.js con fetch (persona C)
+        $central = "/partials/mis_entradas.php";
+        array_push($js, "js/mis_entradas.js");
+        array_push($css, "css/mis_entradas.css");
         break;
     case "politica_legal":     // página estática para todos (persona C)
         $central = "/partials/politica_legal.php";
