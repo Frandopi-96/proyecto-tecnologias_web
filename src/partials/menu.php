@@ -18,6 +18,7 @@
 $opciones_menu = [
     // Todos
     ["action" => "home",       "texto" => "Inicio",          "nivel" => "todos"],
+    ["action" => "juego",      "texto" => "Juego",           "nivel" => "todos"],
 
     // Sin sesión
     ["action" => "form_user",  "texto" => "Registrarse",     "nivel" => "anonimo"],
