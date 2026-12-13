@@ -29,6 +29,7 @@ $opciones_menu = [
     ["action" => "mis_entradas", "texto" => "Mis entradas",   "nivel" => "logueado"],
 
     // Solo gestor
+    ["action" => "form_acto",  "texto" => "Nuevo acto",      "nivel" => "gestor"],
     ["action" => "listado_clientes", "texto" => "Clientes", "nivel" => "gestor"],
 
     // Con sesión, al final
