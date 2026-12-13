@@ -32,3 +32,22 @@
     gap: 0.5rem;
     margin: 0 1rem 1rem;
 }
+
+/* Botón Borrar (issue #11): con borde y texto del color de error, para que no se confunda
+   con Comprar / Modificar. Al pasar el ratón o con el foco se rellena. */
+.listado-actos .boton-borrar {
+    background: transparent;
+    color: var(--color-error);
+    border: 2px solid var(--color-error);
+}
+
+.listado-actos .boton-borrar:hover,
+.listado-actos .boton-borrar:focus-visible {
+    background: var(--color-error);
+    color: var(--color-fondo);
+}
+
+.listado-actos .boton-borrar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
