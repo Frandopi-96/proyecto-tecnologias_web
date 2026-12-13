@@ -10,7 +10,6 @@
  *   $acto     -> array con id (null en el alta), titulo, descripcion, fecha (AAAA-MM-DD),
  *                hora (HH:MM), lugar, precio, aforo e imagen (ruta actual o null)
  *   $vendidas -> entradas ya vendidas del acto (0 en el alta): el aforo no puede ser menor
- *   $id_creado -> id del acto recién creado (enlace provisional "Modificar"), o null
  *
  * - enctype="multipart/form-data" porque se sube un fichero (la imagen), como en B3.
  * - Atributos HTML (required, maxlength, min, step, accept) para validar aunque no haya
@@ -33,10 +32,6 @@ if ($es_modificacion && $fecha_guardada < $fecha_minima) {
 }
 ?>
 <section class="form-acto" aria-labelledby="titulo-form-acto">
-<?php if ($id_creado !== null) { ?>
-    <!-- Provisional hasta el listado de actos (#12), que tendrá los enlaces "Modificar" -->
-    <p><a href="portal.php?action=form_acto&amp;id=<?php print((int) $id_creado); ?>">Modificar el acto que acabas de crear</a></p>
-<?php } ?>
 <?php if ($es_modificacion) { ?>
     <h2 id="titulo-form-acto">Modificar acto: <?php print(htmlspecialchars($acto["titulo"])); ?></h2>
 <?php } else { ?>
