@@ -1,0 +1,34 @@
+/*
+ * Estilos del listado de actos (persona B). Issue #12.
+ * Las tarjetas (.lista-actos y .acto) ya las pone css/home.css (persona A), las mismas
+ * que los destacados de la portada; aquí solo lo que añade el listado: la descripción,
+ * el aviso "Ya celebrado" y los enlaces Comprar / Modificar. Usa las variables de
+ * css/estilo.css, así que también funciona con el tema oscuro y el tamaño de texto.
+ *
+ * @author Jeremy (persona B)
+ */
+
+/* Texto de la tarjeta con el mismo margen lateral que el título y los datos */
+.listado-actos .descripcion,
+.listado-actos .aviso-celebrado {
+    margin: 0 1rem 0.75rem;
+}
+
+/* Actos ya celebrados: aviso en negrita e imagen en gris. No se baja la opacidad de
+   toda la tarjeta para que el texto mantenga el contraste (accesibilidad). */
+.listado-actos .aviso-celebrado {
+    font-weight: bold;
+    color: var(--color-texto-suave);
+}
+
+.listado-actos .celebrado img {
+    filter: grayscale(1);
+}
+
+/* Enlaces Comprar / Modificar (con la clase .boton de estilo.css) */
+.listado-actos .enlaces-acto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 1rem 1rem;
+}

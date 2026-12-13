@@ -28,7 +28,14 @@ $css = [];         // hojas de estilo propias de la página: "css/xxx.css"
 require_once(dirname(__FILE__) . "/includedb/sesion.php");
 require_once(dirname(__FILE__) . "/includedb/conexion.php");
 
-$action = (array_key_exists('action', $_REQUEST)) ? $_REQUEST["action"] : "home";
+// Mensaje de éxito que una página dejó en la sesión antes de redirigir (p. ej. actos.php:
+// "Acto creado" y redirección al listado). Se muestra una sola vez y se borra.
+if (isset($_SESSION["exito_msg"])) {
+    $exito_msg = $_SESSION["exito_msg"];
+    unset($_SESSION["exito_msg"]);
+}
+
+$action =(array_key_exists('action', $_REQUEST)) ? $_REQUEST["action"] : "home";
 
 // B3 Pas_2: las acciones solo se aceptan si la petición viene de una página
 // de nuestro propio servidor (el host del referer es el del servidor)
@@ -134,6 +141,12 @@ switch ($action) {
         require_once(dirname(__FILE__) . "/actos.php");   // prepara $acto y decide $central
         array_push($js, "js/actos.js");
         array_push($css, "css/actos.css");
+        break;
+    case "listado_actos":      // listado de actos para todos; lo rellena js/listado_actos.js con fetch (persona B)
+        $central = "/partials/listado_actos.php";
+        array_push($js, "js/listado_actos.js");
+        array_push($css, "css/home.css");   // tarjetas .lista-actos y .acto, como los destacados de la portada
+        array_push($css, "css/listado_actos.css");
         break;
     case "mis_entradas":       // Mis entradas: la tabla la rellena js/mis_entradas.js con fetch (persona C)
         $central = "/partials/mis_entradas.php";
