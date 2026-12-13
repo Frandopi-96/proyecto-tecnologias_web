@@ -9,7 +9,10 @@
  * Prepara las variables que usa partials/form_acto.php y decide $central:
  *   $acto      -> datos del acto que se muestran en el formulario
  *   $vendidas  -> entradas ya vendidas del acto (0 en el alta): el aforo no puede ser menor
- *   $id_creado -> id del acto recién creado (para el enlace "Modificar"), o null
+ *
+ * Si se guarda bien, redirige al listado de actos (issue #12) con volver_al_listado():
+ * así la última página cargada es un GET y al pulsar F5 no se reenvía el formulario
+ * (no se duplica el acto). Si hay errores, se vuelve a mostrar el formulario.
  *
  * Solo lo puede usar el gestor: lo comprueba $permisos en portal.php antes de llegar aquí.
  *
@@ -98,9 +101,21 @@ function hora_valida($hora)
     return (int) $partes[0] <= 23 && (int) $partes[1] <= 59;
 }
 
+/**
+ * Guarda el mensaje de éxito en la sesión y redirige al listado de actos (Tema 2: redirección).
+ * header("Location: ...") solo funciona si todavía no se ha impreso nada: por eso actos.php
+ * se ejecuta en portal.php antes de cargar header.php. exit termina aquí la petición.
+ * portal.php lee $_SESSION["exito_msg"] en la página siguiente, lo muestra una vez y lo borra.
+ */
+function volver_al_listado($mensaje)
+{
+    $_SESSION["exito_msg"] = $mensaje;
+    header("Location: portal.php?action=listado_actos");
+    exit;
+}
+
 $acto = acto_vacio();
 $vendidas = 0;
-$id_creado = null;
 $central = "/partials/form_acto.php";   // por defecto se muestra el formulario
 
 // ---------- ¿Alta o modificación? ----------
@@ -250,9 +265,7 @@ if ($action == "guardar_acto" && $_SERVER["REQUEST_METHOD"] === "POST" && count(
                 } else {
                     $consulta = $pdo->prepare("UPDATE portal_actos SET imagen = ? WHERE id = ?");
                     $consulta->execute([$ruta, $id_acto]);
-                    $exito_msg = "Acto «" . $acto["titulo"] . "» creado";
-                    $id_creado = $id_acto;
-                    $acto = acto_vacio();   // formulario vacío otra vez, por si quiere crear otro
+                    volver_al_listado("Acto «" . $acto["titulo"] . "» creado");
                 }
             } else {
                 // MODIFICACIÓN: si hay imagen nueva, primero se mueve; si falla, no se cambia nada
@@ -279,8 +292,7 @@ if ($action == "guardar_acto" && $_SERVER["REQUEST_METHOD"] === "POST" && count(
                                                    precio = ?, aforo = ?, imagen = ?
                                                WHERE id = ?");
                     $consulta->execute($datos);
-                    $exito_msg = "Acto «" . $acto["titulo"] . "» modificado";
-                    $acto = cargar_acto($pdo, $acto["id"]);   // se muestra tal como ha quedado en la BD
+                    volver_al_listado("Acto «" . $acto["titulo"] . "» modificado");
                 }
             }
         } catch (PDOException $e) {
