@@ -57,8 +57,9 @@ $permisos = [
     // Parte C: compra de entradas
     "form_compra" => "logueado",
     "comprar"     => "logueado",
-    // Cada parte añade aquí sus acciones, p. ej.:
-    // "form_acto"   => "gestor",
+    // Parte B: alta y modificación de actos
+    "form_acto"    => "gestor",
+    "guardar_acto" => "gestor",
 ];
 if (array_key_exists($action, $permisos) && !tiene_acceso($permisos[$action])) {
     if ($permisos[$action] == "anonimo") {
@@ -124,6 +125,12 @@ switch ($action) {
         $central = "/partials/form_compra.php";
         array_push($js, "js/compra.js");
         array_push($css, "css/compra.css");
+        break;
+    case "form_acto":          // formulario de alta (sin id) o modificación (?id=N) de actos (persona B)
+    case "guardar_acto":       // procesa el formulario (POST): INSERT o UPDATE
+        require_once(dirname(__FILE__) . "/actos.php");   // prepara $acto y decide $central
+        array_push($js, "js/actos.js");
+        array_push($css, "css/actos.css");
         break;
     case "politica_legal":     // página estática para todos (persona C)
         $central = "/partials/politica_legal.php";

@@ -1,0 +1,68 @@
+/*
+ * Estilos del formulario de alta y modificación de actos (persona B). Issue #10.
+ * Lo común (campos, botones, colores) ya lo pone css/estilo.css (persona C);
+ * aquí solo lo propio de esta página, con las variables de estilo.css, así que
+ * también funciona con el tema oscuro y con el tamaño de texto del perfil (rem).
+ *
+ * @author Jeremy (persona B)
+ */
+
+.form-acto form {
+    max-width: 32rem;
+}
+
+/* Un campo por fila: etiqueta, campo, ayuda y error uno debajo de otro */
+.form-acto form > p {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 1rem;
+}
+
+/* estilo.css no incluye time ni file: se les da el mismo aspecto que al resto */
+.form-acto input[type="time"],
+.form-acto input[type="file"] {
+    padding: 0.45rem;
+    font: 1rem var(--fuente-texto);
+    color: var(--color-texto);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radio);
+}
+
+.form-acto textarea {
+    resize: vertical;
+}
+
+.form-acto input[type="number"],
+.form-acto input[type="date"],
+.form-acto input[type="time"] {
+    max-width: 12rem;
+}
+
+.form-acto small {
+    color: var(--color-texto-suave);
+}
+
+/* Mensaje de error junto al campo (lo escribe js/actos.js) */
+.form-acto .error-campo {
+    color: var(--color-error);
+    min-height: 1.2em;
+}
+
+/* Campo marcado como incorrecto */
+.form-acto [aria-invalid="true"] {
+    border: 2px solid var(--color-error);
+}
+
+/* Imagen actual del acto (modificación) */
+.form-acto .imagen-actual {
+    height: auto;
+    margin: 0.3rem 0;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.form-acto .botones {
+    flex-direction: row;
+    gap: 1rem;
+}
