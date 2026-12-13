@@ -5,9 +5,10 @@ wp-config.php
 # WordPress no va en este repositorio
 wordpress/
 
-# Imágenes generadas por el portal (firmas y avatares de Canvas)
+# Imágenes generadas por el portal (firmas y avatares de Canvas) y subidas por el gestor (actos)
 src/media/firmas/
 src/media/avatares/
+src/media/actos/
 
 # Sistema y editores
 .DS_Store

@@ -40,10 +40,10 @@ cp gestion_BD.example.php gestion_BD.php
 Pon en `gestion_BD.php` **los mismos datos que en tu `wp-config.php`** (`wp_alxxxx`, `alxxxx`, `uji`).
 Este fichero tiene contraseñas: **no se sube** (está en `.gitignore`).
 
-Para que el portal pueda guardar las imágenes de Canvas (firmas y avatares):
+Para que el portal pueda guardar las imágenes de Canvas (firmas y avatares) y las de los actos:
 ```bash
-mkdir -p ../media/firmas ../media/avatares
-chmod 777 ../media/firmas ../media/avatares
+mkdir -p ../media/firmas ../media/avatares ../media/actos
+chmod 777 ../media/firmas ../media/avatares ../media/actos
 ```
 
 ## 5. Crear las tablas
@@ -71,4 +71,4 @@ actos de ejemplo. La página dice qué tablas ha creado y cuántos actos ha inse
 | `Table 'wp_alxxxx.portal_...' doesn't exist` | Falta ejecutar `instalar.php` |
 | Página en blanco | Activa `ini_set('display_errors', 1);` y mira el error |
 | El aside o la galería no cargan | WordPress sin entradas/imágenes o URL de la API REST mal escrita |
-| No se guardan firmas/avatares | Faltan permisos en `media/firmas` y `media/avatares` |
+| No se guardan firmas/avatares/imágenes de actos | Faltan permisos en `media/firmas`, `media/avatares` o `media/actos` |
