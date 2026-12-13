@@ -16,8 +16,16 @@
  *   - con sesión (client o gestor): "Comprar" -> form_compra con ?acto=<id>, si el acto
  *     no se ha celebrado y quedan plazas (el formulario de compra sale con ese acto elegido);
  *   - sin sesión: "Inicia sesión para comprar" -> login;
- *   - gestor: además, "Modificar" -> form_acto con ?id=<id> (issue #10).
+ *   - gestor: además, "Modificar" -> form_acto con ?id=<id> (issue #10) y el botón
+ *     "Borrar" (issue #11).
  * Ocultar un enlace no da seguridad: los permisos los comprueba portal.php ($permisos).
+ *
+ * Borrar (issue #11): al pulsar el botón (evento click) se pide confirmación con confirm(),
+ * como en el listado de B3. Si se acepta, fetch envía el id por POST en un FormData a
+ * api/borrar_acto.php (Tema 4: "Fetch con FormData"); PHP lo recibe en $_POST como si
+ * viniera de un formulario. Después se vuelve a cargar la lista con el mensaje del servidor,
+ * sin recargar la página. Si no se puede borrar (por ejemplo, tiene entradas vendidas),
+ * se muestra el motivo que envía el servidor.
  *
  * Las fechas, el precio y la imagen llegan ya preparados desde PHP: aquí solo se pintan.
  * Se carga en el <head> con defer: cuando se ejecuta, el DOM ya existe.
@@ -31,6 +39,34 @@ const estadoActos = document.querySelector("#estado-actos");
 const botonActualizarActos = document.querySelector("#actualizar-actos");
 const rol = seccionActos.dataset.rol;                       // "anonimo", "client" o "gestor"
 const conSesion = (rol === "client" || rol === "gestor");   // el gestor también puede comprar
+
+/**
+ * Pide una URL y devuelve su JSON ya convertido (como peticionJSON de B5, vista en teoría).
+ * opciones es el segundo parámetro de fetch: vacío para un GET, o { method: "POST", body }.
+ * Si el servidor responde con error (respuesta.ok es false), lanza un Error con el mensaje
+ * {"error": "..."} que envían nuestras API, o con el código HTTP si no hay mensaje.
+ */
+async function peticionJSON(url, opciones = {}) {
+    const respuesta = await fetch(url, opciones);
+    let datos = null;
+    try {
+        datos = await respuesta.json();
+    } catch (e) {
+        // la respuesta no era JSON: datos se queda en null
+    }
+    if (!respuesta.ok) {
+        throw new Error(datos !== null && datos.error ? datos.error : "Error " + respuesta.status + " del servidor");
+    }
+    if (datos === null) {
+        throw new Error("La respuesta del servidor no es válida");
+    }
+    return datos;
+}
+
+/** Texto para el usuario a partir de un error. TypeError: fetch no ha recibido respuesta */
+function mensajeError(error) {
+    return error instanceof TypeError ? "No se ha podido conectar con el servidor." : error.message;
+}
 
 /** Crea un elemento con su texto (textContent: el texto nunca se interpreta como HTML) */
 function crearElemento(etiqueta, texto) {
@@ -59,6 +95,37 @@ function crearEnlace(texto, url, descripcion) {
     return enlace;
 }
 
+/** Botón "Borrar" de un acto (solo se crea para el gestor) */
+function crearBotonBorrar(acto) {
+    const boton = crearElemento("button", "Borrar");
+    boton.type = "button";   // no es un botón de formulario: solo lanza el evento click
+    boton.classList.add("boton-borrar");
+    boton.setAttribute("aria-label", "Borrar el acto " + acto.titulo);
+    boton.addEventListener("click", () => borrarActo(acto, boton));
+    return boton;
+}
+
+/**
+ * Borra un acto: confirmación, fetch POST con el id en un FormData y lista otra vez.
+ * Mientras se borra, el botón se desactiva para no enviar la petición dos veces.
+ */
+async function borrarActo(acto, boton) {
+    if (!confirm("¿Borrar el acto «" + acto.titulo + "»? No se puede deshacer.")) {
+        return;   // ha pulsado Cancelar
+    }
+    boton.disabled = true;
+
+    const datos = new FormData();   // sin <form>: se añade a mano el único dato que hace falta
+    datos.append("id", acto.id);
+    try {
+        const respuesta = await peticionJSON("api/borrar_acto.php", { method: "POST", body: datos });
+        await cargarActos(respuesta.mensaje);   // lista sin el acto borrado, con "Acto ... borrado"
+    } catch (error) {
+        estadoActos.textContent = mensajeError(error);   // p. ej. "tiene 3 entradas vendidas"
+        boton.disabled = false;
+    }
+}
+
 /** Párrafo con los enlaces de la tarjeta según el rol, o null si no le toca ninguno */
 function crearEnlaces(acto) {
     const enlaces = document.createElement("p");
@@ -74,7 +141,8 @@ function crearEnlaces(acto) {
     }
     if (rol === "gestor") {
         enlaces.append(crearEnlace("Modificar", "portal.php?action=form_acto&id=" + acto.id,
-                                   "Modificar el acto " + acto.titulo));
+                                   "Modificar el acto " + acto.titulo),
+                       crearBotonBorrar(acto));
     }
     return enlaces.children.length > 0 ? enlaces : null;
 }
@@ -137,35 +205,27 @@ function pintarActos(actos) {
     estadoActos.textContent = actos.length === 1 ? "1 acto." : actos.length + " actos.";
 }
 
-/** Pide los actos al servidor y los muestra; si algo falla, enseña el motivo */
-async function cargarActos() {
+/**
+ * Pide los actos al servidor y los muestra; si algo falla, enseña el motivo.
+ * mensaje (opcional): texto que se pone delante del número de actos, p. ej. "Acto ... borrado".
+ */
+async function cargarActos(mensaje = "") {
     estadoActos.textContent = "Cargando los actos...";
     botonActualizarActos.disabled = true;   // evita pedirlos dos veces a la vez
     try {
-        const respuesta = await fetch("api/actos.php");
-        if (!respuesta.ok) {
-            // La API responde {"error": "..."} con 500; si no es JSON, se deja el código
-            let mensaje = "Error " + respuesta.status + " al cargar los actos";
-            try {
-                const datos = await respuesta.json();
-                if (datos.error) mensaje = datos.error;
-            } catch (e) {
-                // la respuesta no era JSON: se queda el mensaje con el código
-            }
-            throw new Error(mensaje);
-        }
-        const actos = await respuesta.json();
+        const actos = await peticionJSON("api/actos.php");   // GET: sin opciones
         pintarActos(actos);
+        if (mensaje !== "") {
+            estadoActos.textContent = mensaje + ". " + estadoActos.textContent;
+        }
     } catch (error) {
         listaActos.replaceChildren();
-        // TypeError: fetch no ha recibido respuesta (servidor caído o sin red)
-        estadoActos.textContent = error instanceof TypeError
-            ? "No se ha podido conectar con el servidor."
-            : error.message;
+        estadoActos.textContent = mensajeError(error);
     } finally {
         botonActualizarActos.disabled = false;   // se ejecuta tanto si ha ido bien como si no
     }
 }
 
-botonActualizarActos.addEventListener("click", cargarActos);
+// Función flecha: si se pasara cargarActos directamente, recibiría el evento como "mensaje"
+botonActualizarActos.addEventListener("click", () => cargarActos());
 cargarActos();   // primera carga, nada más abrir la página
