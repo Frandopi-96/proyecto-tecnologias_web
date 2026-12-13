@@ -1,0 +1,17 @@
+/**
+ * Descripción: Estilo de la página del juego
+ *
+ * @author Paco
+ */
+
+.juego canvas {
+    display: block;
+    border: 2px solid #2b1d1d;
+    border-radius: 6px;
+    cursor: crosshair;
+    margin: 1em 0;
+}
+
+.juego input[readonly] {
+    max-width: 8em;
+}

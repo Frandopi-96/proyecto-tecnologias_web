@@ -137,6 +137,11 @@ switch ($action) {
     case "cookies":
         $central = "/partials/cookies.php";
         break;
+    case "juego":
+        $central = "/partials/juego.php";
+        array_push($js, "js/juego.js");
+        array_push($css, "css/juego.css");
+        break;
     default:
         array_push($error_msg, "Opción no correcta");
         $central = "/partials/home.php";
