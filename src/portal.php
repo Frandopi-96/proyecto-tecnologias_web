@@ -54,12 +54,15 @@ $permisos = [
     "exit"       => "logueado",
     "listado_clientes" => "gestor",
     "perfil"       => "logueado",
-    // Parte C: compra de entradas
+    // Parte C: compra de entradas y Mis entradas
     "form_compra" => "logueado",
     "comprar"     => "logueado",
+    "mis_entradas" => "logueado",
     // Parte B: alta y modificación de actos
     "form_acto"    => "gestor",
     "guardar_acto" => "gestor",
+    // Cada parte añade aquí sus acciones, p. ej.:
+    // "form_acto"   => "gestor",
 ];
 if (array_key_exists($action, $permisos) && !tiene_acceso($permisos[$action])) {
     if ($permisos[$action] == "anonimo") {
@@ -131,6 +134,11 @@ switch ($action) {
         require_once(dirname(__FILE__) . "/actos.php");   // prepara $acto y decide $central
         array_push($js, "js/actos.js");
         array_push($css, "css/actos.css");
+        break;
+    case "mis_entradas":       // Mis entradas: la tabla la rellena js/mis_entradas.js con fetch (persona C)
+        $central = "/partials/mis_entradas.php";
+        array_push($js, "js/mis_entradas.js");
+        array_push($css, "css/mis_entradas.css");
         break;
     case "politica_legal":     // página estática para todos (persona C)
         $central = "/partials/politica_legal.php";
