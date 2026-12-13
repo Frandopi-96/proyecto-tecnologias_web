@@ -58,6 +58,9 @@ $permisos = [
     "form_compra" => "logueado",
     "comprar"     => "logueado",
     "mis_entradas" => "logueado",
+    // Parte B: alta y modificación de actos
+    "form_acto"    => "gestor",
+    "guardar_acto" => "gestor",
     // Cada parte añade aquí sus acciones, p. ej.:
     // "form_acto"   => "gestor",
 ];
@@ -125,6 +128,12 @@ switch ($action) {
         $central = "/partials/form_compra.php";
         array_push($js, "js/compra.js");
         array_push($css, "css/compra.css");
+        break;
+    case "form_acto":          // formulario de alta (sin id) o modificación (?id=N) de actos (persona B)
+    case "guardar_acto":       // procesa el formulario (POST): INSERT o UPDATE
+        require_once(dirname(__FILE__) . "/actos.php");   // prepara $acto y decide $central
+        array_push($js, "js/actos.js");
+        array_push($css, "css/actos.css");
         break;
     case "mis_entradas":       // Mis entradas: la tabla la rellena js/mis_entradas.js con fetch (persona C)
         $central = "/partials/mis_entradas.php";
