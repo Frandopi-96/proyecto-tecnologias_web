@@ -12,8 +12,9 @@
  * - Editar mi avatar: carga el PNG guardado en el lienzo con new Image() + evento
  *   load + drawImage, como canvas_File.js y previsualizar.js de B4.
  * - Guardar: canvas.toDataURL("image/png") -> fetch(dataURL).blob() -> FormData
- *   -> POST a api/guardar_avatar.php, que lo recibe en $_FILES.
- *   Se comprueba respuesta.ok y se muestra el avatar nuevo en el perfil y en el menú.
+ *   -> POST a api/guardar_avatar.php, que lo recibe en $_FILES. El envío se hace con
+ *   peticionJSON (B5 Paso 2), como enviarForm de B5: comprueba respuesta.ok y, si va
+ *   bien, se muestra el avatar nuevo en el perfil y en el menú.
  *
  * Se carga en el <head> con defer: cuando se ejecuta, el DOM ya existe.
  *
@@ -30,6 +31,30 @@ const botonEditar = document.querySelector("#editar-avatar");
 
 let dibujando = false;    // true mientras el botón del ratón está pulsado
 let hayDibujo = false;    // para no guardar un avatar en blanco
+
+/**
+ * Pide una URL y devuelve su JSON ya convertido (peticionJSON de B5 Paso 2, vista en teoría).
+ * opciones es el segundo parámetro de fetch: vacío para un GET, o { method: "POST", body }.
+ * Si el servidor responde con error (respuesta.ok es false), lanza un Error con el mensaje
+ * {"error": "..."} que envían nuestras API, o con el código HTTP si no hay mensaje.
+ * Es la misma versión que usa js/listado_actos.js (persona B).
+ */
+async function peticionJSON(url, opciones = {}) {
+    const respuesta = await fetch(url, opciones);
+    let datos = null;
+    try {
+        datos = await respuesta.json();
+    } catch (e) {
+        // la respuesta no era JSON: datos se queda en null
+    }
+    if (!respuesta.ok) {
+        throw new Error(datos !== null && datos.error ? datos.error : "Error " + respuesta.status + " del servidor");
+    }
+    if (datos === null) {
+        throw new Error("La respuesta del servidor no es válida");
+    }
+    return datos;
+}
 
 /** Deja el lienzo en blanco (el PNG tiene fondo blanco, también en tema oscuro) */
 function limpiarLienzo() {
@@ -127,18 +152,8 @@ botonGuardar.addEventListener("click", async () => {
         const datos = new FormData();
         datos.append("avatar", blob, "avatar.png");
 
-        const respuesta = await fetch("api/guardar_avatar.php", { method: "POST", body: datos });
-        let resultado = null;
-        try {
-            resultado = await respuesta.json();   // {"avatar": ...} o {"error": ...}
-        } catch (e) {
-            // la respuesta no era JSON
-        }
-        if (!respuesta.ok) {
-            throw new Error(resultado && resultado.error
-                ? resultado.error
-                : "Error " + respuesta.status + " al guardar el avatar");
-        }
+        // Bien: {"avatar": ..., "mensaje": ...}; con error peticionJSON lanza el {"error": ...}
+        const resultado = await peticionJSON("api/guardar_avatar.php", { method: "POST", body: datos });
         mostrarAvatarNuevo(resultado.avatar);
         estadoAvatar.textContent = resultado.mensaje;
     } catch (error) {
