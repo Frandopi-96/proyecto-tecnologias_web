@@ -15,7 +15,11 @@ Basado en los Seminarios 1 y 2 y en el Tema 2 (apartado 9, PDO). Ejemplos con XA
 4. Abre <http://localhost/EI1036_42/wordpress/> y completa la instalación.
 5. Para el aside y la galería (API REST, Tema 4), desde el escritorio de WordPress:
    - Crea 3-4 **entradas** (noticias culturales).
-   - Sube 5-6 **imágenes** a Medios (galería).
+   - Sube 5-6 **imágenes** a Medios (galería). Antes, deja que Apache pueda guardarlas:
+     ```bash
+     mkdir -p /opt/lampp/htdocs/EI1036_42/wordpress/wp-content/uploads
+     chmod 777 /opt/lampp/htdocs/EI1036_42/wordpress/wp-content/uploads
+     ```
    - Comprueba: <http://localhost/EI1036_42/wordpress/?rest_route=/wp/v2/posts> devuelve JSON.
 
 ## 3. El portal (este repositorio)
@@ -72,3 +76,4 @@ actos de ejemplo. La página dice qué tablas ha creado y cuántos actos ha inse
 | Página en blanco | Activa `ini_set('display_errors', 1);` y mira el error |
 | El aside o la galería no cargan | WordPress sin entradas/imágenes o URL de la API REST mal escrita |
 | No se guardan firmas/avatares/imágenes de actos | Faltan permisos en `media/firmas`, `media/avatares` o `media/actos` |
+| WordPress: "Unable to create directory wp-content/uploads/..." al subir una imagen | Falta la carpeta `wp-content/uploads` con permisos de escritura (ver el paso 5 de WordPress) |
