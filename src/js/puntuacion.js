@@ -9,6 +9,9 @@ const campoPuntuacion = document.querySelector("#puntuacion");
 const campoNombre = document.querySelector("#nombre-jugador");
 const errorNombre = document.querySelector("#error-nombre");
 const mensajePuntuacion = document.querySelector("#mensaje-puntuacion");
+const tablaRanking = document.querySelector("#tabla-ranking");
+const cuerpoRanking = tablaRanking.querySelector("tbody");
+const mensajeRanking = document.querySelector("#mensaje-ranking");
 
 if (document.body.dataset.user) {
     campoNombre.value = document.body.dataset.user;
@@ -31,6 +34,37 @@ function validarNombre() {
     }
     errorNombre.textContent = "";
     return true;
+}
+
+function pintarRanking(ranking) {
+    cuerpoRanking.replaceChildren();
+    if (ranking.length == 0) {
+        tablaRanking.style.display = "none";
+        mensajeRanking.textContent = "Todavía no hay puntuaciones. ¡Sé el primero!";
+        return;
+    }
+    for (let i = 0; i < ranking.length; i++) {
+        const fila = cuerpoRanking.insertRow();
+        fila.insertCell().textContent = i + 1;
+        fila.insertCell().textContent = ranking[i].nombre;
+        fila.insertCell().textContent = ranking[i].puntos;
+        fila.insertCell().textContent = ranking[i].fecha;
+    }
+    tablaRanking.style.display = "";
+    mensajeRanking.textContent = "";
+}
+
+async function actualizarRanking() {
+    try {
+        const respuesta = await fetch("api/ranking.php");
+        const datos = await respuesta.json();
+        if (!respuesta.ok) {
+            throw new Error(datos.error);
+        }
+        pintarRanking(datos);
+    } catch (error) {
+        mensajeRanking.textContent = "No se ha podido actualizar el ranking: " + error.message;
+    }
 }
 
 async function enviarPuntuacion(evento) {
@@ -57,6 +91,7 @@ async function enviarPuntuacion(evento) {
         }
         avisarPuntuacion(datos.mensaje, "exito");
         campoPuntuacion.value = "";
+        actualizarRanking();
     } catch (error) {
         avisarPuntuacion("No se ha podido guardar: " + error.message, "error");
     }

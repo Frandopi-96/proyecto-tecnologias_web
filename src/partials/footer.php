@@ -12,7 +12,7 @@
         <p><a href="portal.php?action=politica_legal">Política legal</a></p>
 	<p><a href="portal.php?action=cookies">Política de cookies</a></p>
     </footer>
-    <aside id="aviso-cookies" class="aviso-cookies" hidden>
+    <aside id="aviso-cookies" class="aviso-cookies" style="display: none">
         <p>Este portal usa cookies para mantener tu sesión. <a href="portal.php?action=cookies">Más información</a></p>
         <button type="button" id="aceptar-cookies">Aceptar</button>
     </aside>
