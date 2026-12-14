@@ -8,7 +8,9 @@
     margin-top: 1em;
     padding: 1em;
     background-color: var(--color-primario-oscuro);
-    color: var(--color-superficie);
+    /* --color-fondo es el texto claro sobre granate (como en los botones) y el
+       tema oscuro no lo cambia; --color-superficie sí, y el texto no se leía */
+    color: var(--color-fondo);
     border-radius: var(--radio);
 }
 
