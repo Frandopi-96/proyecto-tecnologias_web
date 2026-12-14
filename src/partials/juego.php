@@ -1,6 +1,6 @@
 <?php
 /**
- * Descripción: Página del juego "Caza la entrada" (Canvas)
+ * Descripción: Página del juego "Caza la entrada" (Canvas) y formulario para guardar la puntuación
  *
  * @author Paco
  */
@@ -15,10 +15,22 @@
     </canvas>
 
     <p class="juego-controles">
-        <label for="puntuacion">Puntuación</label>
-        <input type="text" id="puntuacion" name="puntuacion" readonly>
-    </p>
-    <p class="juego-controles">
         <button type="button" id="empezar-juego">Empezar</button>
     </p>
+
+    <form id="form-puntuacion" class="juego-controles" action="api/guardar_puntuacion.php" method="post">
+        <p>
+            <label for="puntuacion">Puntuación</label>
+            <input type="text" id="puntuacion" name="puntuacion" readonly>
+        </p>
+        <p>
+            <label for="nombre-jugador">Tu nombre</label>
+            <input type="text" id="nombre-jugador" name="nombre" maxlength="30" required>
+            <span id="error-nombre" class="error-campo"></span>
+        </p>
+        <p>
+            <button type="submit">Guardar puntuación</button>
+        </p>
+        <p id="mensaje-puntuacion"></p>
+    </form>
 </section>

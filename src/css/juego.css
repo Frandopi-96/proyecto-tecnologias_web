@@ -22,3 +22,7 @@
 .juego-controles {
     text-align: center;
 }
+
+.juego .error-campo {
+    color: var(--color-error);
+}

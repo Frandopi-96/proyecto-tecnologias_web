@@ -162,6 +162,7 @@ switch ($action) {
     case "juego":
         $central = "/partials/juego.php";
         array_push($js, "js/juego.js");
+        array_push($js, "js/puntuacion.js");
         array_push($css, "css/juego.css");
         break;
     default:
