@@ -139,7 +139,7 @@ echo json_encode($datos);
 | Fichero | Persona | Devuelve |
 |---|---|---|
 | `clientes.php` | A | Clientes (solo gestor) |
-| `actos.php` | B | Actos con sus plazas libres (próximos primero); filtros por `fecha` y `lugar` en #13 |
+| `actos.php` | B | Actos con sus plazas libres (próximos primero). Filtros opcionales: `?desde=AAAA-MM-DD&hasta=AAAA-MM-DD&lugar=texto` |
 | `borrar_acto.php` | B | Borra un acto (solo gestor, POST con `FormData`). No borra los que tienen entradas vendidas (409) |
 | `ventas.php` | B | Entradas vendidas por acto (solo gestor), para el gráfico |
 | `mis_entradas.php` | C | Entradas del cliente con sesión |
