@@ -51,3 +51,23 @@
     opacity: 0.6;
     cursor: wait;
 }
+
+/* Filtros de búsqueda (issue #13). La fila y el fondo los pone .filtros de estilo.css;
+   aquí solo la separación con la lista, el campo "Lugar" (estilo.css no incluye
+   type="search") y la fecha marcada como incorrecta. */
+.listado-actos .filtros {
+    margin-bottom: 1rem;
+}
+
+.listado-actos input[type="search"] {
+    padding: 0.45rem;
+    font: 1rem var(--fuente-texto);
+    color: var(--color-texto);
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radio);
+}
+
+.listado-actos .filtros [aria-invalid="true"] {
+    border: 2px solid var(--color-error);
+}
