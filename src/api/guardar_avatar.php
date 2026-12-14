@@ -50,8 +50,10 @@ if ($fichero["size"] > 500 * 1024) {
     responder_error(400, "El avatar ocupa demasiado (máximo 500 KB)");
 }
 // No nos fiamos del nombre ni del tipo que manda el navegador: getimagesize
-// lee el propio fichero y dice si de verdad es una imagen PNG
-$info = getimagesize($fichero["tmp_name"]);
+// lee el propio fichero y dice si de verdad es una imagen PNG.
+// Con @ no escribe su aviso (Notice) cuando el fichero no es una imagen: ese texto
+// saldría antes del JSON y lo rompería. El caso ya se trata abajo (devuelve false).
+$info = @getimagesize($fichero["tmp_name"]);
 if ($info === false || $info[2] !== IMAGETYPE_PNG) {
     responder_error(400, "El avatar tiene que ser una imagen PNG");
 }
