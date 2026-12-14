@@ -34,3 +34,5 @@
         <p id="mensaje-puntuacion"></p>
     </form>
 </section>
+
+<?php require_once(dirname(__FILE__) . "/ranking.php"); ?>
