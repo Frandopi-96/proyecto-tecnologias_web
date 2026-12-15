@@ -2,7 +2,7 @@
 /**
  * Descripción: Página de política de cookies
  *
- * @author Paco
+ * @author Paco (persona D)
  */
 ?>
 <section>

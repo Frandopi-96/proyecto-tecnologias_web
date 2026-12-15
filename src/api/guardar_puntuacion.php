@@ -2,7 +2,7 @@
 /**
  * Descripción: API que guarda en la BD la puntuación del juego (POST con FormData)
  *
- * @author Paco
+ * @author Paco (persona D)
  */
 
 $es_api = true;

@@ -1,7 +1,7 @@
 /**
  * Descripción: Juego "Caza la entrada" en Canvas
  *
- * @author Paco
+ * @author Paco (persona D)
  */
 
 const DURACION = 20;

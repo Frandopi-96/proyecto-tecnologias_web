@@ -3,7 +3,7 @@
 Portal web para gestionar actos culturales: buscarlos por fecha o lugar y comprar entradas.
 Proyecto de grupo (4 personas) de la asignatura EI1042, UJI.
 
-**Todo está hecho con lo visto en la asignatura** (temas 1-4, boletines B1-B4 y seminarios), para
+**Todo está hecho con lo visto en la asignatura** (temas 1-4, boletines B2-B5 y seminarios), para
 poder explicarlo y defenderlo. La tabla de la sección "Qué usamos del temario" dice de dónde sale cada cosa.
 
 ## Documentación (leer en este orden)
@@ -34,9 +34,9 @@ Tablero de tareas: pestaña **Projects** del repositorio → "Portal cultural".
 ## Roles de usuario (como en B3)
 | Rol | `$_SESSION["rol"]` | Qué puede hacer |
 |---|---|---|
-| No registrado | (sin sesión) | Ver y buscar actos, jugar, ver el ranking |
-| Cliente | `client` | Lo anterior + comprar entradas, suscribirse al correo, personalizar su entorno |
-| Gestor | `gestor` | Registrar, modificar y borrar actos; ver clientes y gráfico de ventas |
+| No registrado | (sin sesión) | Ver y buscar actos, jugar, ver el ranking y la galería |
+| Cliente | `client` | Lo anterior + comprar entradas, ver sus entradas, personalizar su entorno (tema, tamaño del texto y avatar) |
+| Gestor | `gestor` | Lo anterior + registrar, modificar y borrar actos; ver la lista de clientes |
 
 ## Qué usamos del temario
 | Tecnología | Dónde se vio |
@@ -46,8 +46,8 @@ Tablero de tareas: pestaña **Projects** del repositorio → "Portal cultural".
 | Cookies, sesiones, autenticación y autorización por rol | Tema 2 (apartados 6-8), B3 |
 | PDO: `new PDO`, `prepare`, `execute`, `fetchAll`, `PDOException` | Tema 2 (apartado 9) |
 | DOM y eventos (`addEventListener`, `submit`, `input`, `click`, `keydown`) | Tema 3 |
-| `fetch`, Promesas, `async/await`, JSON, `FormData`, `setInterval`, gestión de errores | Tema 4 |
-| API REST de WordPress (`/wp/v2/posts`, `/wp/v2/media`) | Tema 4 |
+| `fetch`, Promesas, `async/await`, JSON, `FormData`, `setInterval`, gestión de errores | Tema 4, B5 |
+| API REST de WordPress (`/wp/v2/posts`, `/wp/v2/media`) | Tema 4, Seminario 2 |
 | Canvas 2D, `MouseEvent`, `toDataURL`, guardar imagen en el servidor | B4 |
 
 ## Estructura
