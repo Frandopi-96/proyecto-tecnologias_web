@@ -419,6 +419,18 @@ tbody tr:nth-child(even) {
     margin: 0;
 }
 
+/* Imagen destacada de cada noticia, debajo del título y la fecha.
+ * Todas con la misma proporción (16:9); object-fit recorta lo que sobra sin deformarlas */
+.noticias li img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-top: 0.5rem;
+    border-radius: var(--radio);
+}
+
 .noticias .todas-noticias {
     margin: 0.8rem 0 0;
     font-size: 0.9rem;

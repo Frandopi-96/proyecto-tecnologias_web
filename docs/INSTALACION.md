@@ -37,6 +37,8 @@ Fotos de Unsplash (licencia Unsplash: uso gratuito). Citarlas en la bibliografí
 | `danza.jpg` | Bailarina de ballet | Hudson Hintze | <https://unsplash.com/es/fotos/fotografia-de-bailarina-bailando-pzgn0feLJwg> |
 | `cine.jpg` | Sala de cine vacía con pantalla | Peter Herrmann | <https://unsplash.com/es/fotos/sala-de-cine-vintage-vacia-con-pantalla-R5afJZi-NvY> |
 | `cantante.jpg` | Cantante con micrófono en un concierto | Austin Neill | <https://unsplash.com/es/fotos/persona-que-sostiene-el-microfono-kd5OtJ-ubIE> |
+| `cuentacuentos.jpg` | Libros infantiles al lado de un peluche | kaboompics | <Foto de kaboompics de Pexels: https://www.pexels.com/es-es/foto/libros-oso-de-peluche-osito-de-peluche-juguetes-4887203/> |
+
 
 ### Dónde tiene que estar WordPress
 El aside y la galería piden los datos con la ruta relativa `../../wordpress/` desde `src/`:
