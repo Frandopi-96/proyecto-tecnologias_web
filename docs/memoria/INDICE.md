@@ -30,3 +30,4 @@
 | 2026-12-15 | Iker (C) | La política legal y el listado de clientes hablaban de una suscripción que se descartó (#20) | Se quita la fila de la política legal y la columna «Suscrito» del listado (con permiso de Juan) |
 | 2026-12-15 | Iker (C) | Al pedir más entradas de las que quedaban, con una libre decía «Solo quedan 1 entradas» | Mensaje en singular cuando queda una (`compra.php`) |
 | 2026-12-15 | Jeremy (B) | En Quiénes somos, con el tema oscuro, los títulos de los tipos de usuario («Si nos visitas sin cuenta»...) eran granates sobre fondo casi negro y no se leían | Regla `html.tema-oscuro .tipos-usuario dt` con el granate claro de los `h2` del tema oscuro (`css/qui_som.css`) |
+| 2026-12-15 | Paco (D) | El validador del W3C daba error en la galería: `<img>` con `src=""` (vacío) | `src` con una imagen provisional (`media/home/generico.svg`), que `js/galeria.js` cambia por la primera foto (`partials/galeria.php`) |
