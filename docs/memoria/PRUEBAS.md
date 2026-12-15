@@ -135,7 +135,7 @@ también de forma automática, y revisando capturas de pantalla.
 ### Quiénes somos
 | Nº | Rol | Qué se hace | Resultado esperado | Resultado |
 |---|---|---|---|---|
-| B-Q1 | Anónimo | Abrir «Quiénes somos» desde el menú o el pie | La página se ve, con el enlace «Crear una cuenta» | OK |
+| B-Q1 | Anónimo | Abrir «Quiénes somos» desde el enlace del pie | La página se ve, con el enlace «Crear una cuenta» | OK |
 | B-Q2 | Cliente / gestor | Abrir «Quiénes somos» | Igual, pero sin «Crear una cuenta» | OK |
 
 ## C — Compra de entradas y diseño (Iker)
