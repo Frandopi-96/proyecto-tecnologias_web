@@ -2,7 +2,7 @@
 /**
  * Descripción: Galería con imágenes del WordPress que cambian asíncronamente
  *
- * @author Paco
+ * @author Paco (persona D)
  */
 ?>
 <section class="galeria">

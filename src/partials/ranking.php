@@ -2,7 +2,7 @@
 /**
  * Descripción: Ranking con las 10 mejores partidas del juego (PHP + PDO al cargar la página)
  *
- * @author Paco
+ * @author Paco (persona D)
  */
 
 $ranking = [];

@@ -1,7 +1,7 @@
 /**
  * Descripción: Galería con imágenes del WordPress (API REST) que cambian solas con setInterval
  *
- * @author Paco
+ * @author Paco (persona D)
  */
 
 const URL_GALERIA = "../../wordpress/?rest_route=/wp/v2/media&media_type=image&per_page=20";

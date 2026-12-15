@@ -38,7 +38,7 @@ El gráfico de ventas en Canvas (`api/ventas.php`) se descartó por decisión de
 ### C — Entradas y diseño
 | | |
 |---|---|
-| **PHP** | Compra (comprueba el aforo, inserta con PDO, guarda la firma PNG), suscripción (`portal_clientes.suscrito`), `api/mis_entradas.php` |
+| **PHP** | Compra (comprueba el aforo, inserta con PDO, guarda la firma PNG), `api/mis_entradas.php` |
 | **HTML/CSS** | **`css/estilo.css` común** (paleta y 2 fuentes, como B2 Pas_5), página Política legal, formulario de compra, Mis entradas, aside |
 | **JS** | Validación de la compra, firma en Canvas (como `canvas_firma`, B4), `fetch` de Mis entradas, **aside asíncrono** con las noticias del WordPress (API REST) |
 

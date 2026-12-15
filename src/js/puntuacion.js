@@ -1,7 +1,7 @@
 /**
  * Descripción: Validación y envío asíncrono del formulario de puntuación del juego
  *
- * @author Paco
+ * @author Paco (persona D)
  */
 
 const formPuntuacion = document.querySelector("#form-puntuacion");

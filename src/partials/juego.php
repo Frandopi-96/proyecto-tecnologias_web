@@ -2,7 +2,7 @@
 /**
  * Descripción: Página del juego "Caza la entrada" (Canvas) y formulario para guardar la puntuación
  *
- * @author Paco
+ * @author Paco (persona D)
  */
 ?>
 <section class="juego">

@@ -1,7 +1,7 @@
 /**
  * Descripción: Aviso de cookies
  *
- * @author Paco
+ * @author Paco (persona D)
  */
 
 const avisoCookies = document.getElementById("aviso-cookies");

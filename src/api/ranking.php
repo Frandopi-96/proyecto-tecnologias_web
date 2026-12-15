@@ -2,7 +2,7 @@
 /**
  * Descripción: API que devuelve en JSON las 10 mejores partidas del juego
  *
- * @author Paco
+ * @author Paco (persona D)
  */
 
 $es_api = true;
