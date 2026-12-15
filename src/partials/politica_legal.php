@@ -102,12 +102,6 @@
                 <td>Ejecución de la compra (art. 6.1.b RGPD)</td>
             </tr>
             <tr>
-                <th scope="row">Suscripción</th>
-                <td>Si quieres recibir información por correo</td>
-                <td>Enviarte novedades de los actos</td>
-                <td>Tu consentimiento; puedes darte de baja cuando quieras</td>
-            </tr>
-            <tr>
                 <th scope="row">Perfil</th>
                 <td>Avatar que dibujas (imagen)</td>
                 <td>Personalizar tu cuenta</td>
