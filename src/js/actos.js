@@ -9,7 +9,8 @@
  * - Evento "reset" (botón Deshacer): se borran los mensajes.
  * - Vista previa de la imagen en un <canvas> antes de enviar (B4 Pas 4): evento "change"
  *   del campo de imagen + FileReader + drawImage, sin deformar la imagen. En la
- *   modificación se dibuja al abrir la imagen que ya tiene el acto.
+ *   modificación se dibuja al abrir la imagen que ya tiene el acto. Mientras no hay
+ *   imagen, el canvas está oculto (hidden) para no dejar un recuadro vacío.
  * Las mismas reglas se comprueban otra vez en PHP (actos.php): la validación
  * del navegador se puede saltar, la del servidor no.
  *
@@ -123,6 +124,16 @@ if (form !== null) {
     // ---------- Vista previa de la imagen en el canvas (B4 Pas 4) ----------
     const canvas = document.querySelector("#vista-imagen");
     const ctx = canvas.getContext("2d");
+    const textoVistaPrevia = document.querySelector("#texto-vista-previa");
+
+    /**
+     * Muestra u oculta el canvas y su texto «Vista previa:». Empiezan ocultos (atributo
+     * hidden en form_acto.php): sin imagen, el recuadro vacío no ocupa sitio.
+     */
+    function mostrarCanvas(visible) {
+        canvas.hidden = !visible;
+        textoVistaPrevia.hidden = !visible;
+    }
 
     /**
      * Dibuja la imagen en el canvas sin deformarla: se escala para que quepa entera
@@ -130,6 +141,7 @@ if (form !== null) {
      * o arriba y abajo se ven con el fondo del canvas (css/actos.css).
      */
     function dibujarVistaPrevia(imagen, descripcion) {
+        mostrarCanvas(true);
         const escala = Math.min(canvas.width / imagen.width, canvas.height / imagen.height);
         const ancho = imagen.width * escala;
         const alto = imagen.height * escala;
@@ -138,10 +150,11 @@ if (form !== null) {
         canvas.setAttribute("aria-label", descripcion);
     }
 
-    /** Deja el canvas vacío y explica por qué (para el lector de pantalla) */
+    /** Borra el canvas y lo oculta; el motivo queda en su aria-label */
     function vaciarVistaPrevia(descripcion) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         canvas.setAttribute("aria-label", descripcion);
+        mostrarCanvas(false);
     }
 
     /**
