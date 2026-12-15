@@ -6,12 +6,23 @@
 
 .juego canvas {
     display: block;
-    border: 2px solid #2b1d1d;
-    border-radius: 6px;
-    cursor: crosshair;
-    margin: 1em 0;
+    border: 2px solid var(--color-primario);
+    border-radius: var(--radio);
+    margin: 1em auto;
 }
 
-.juego input[readonly] {
+.juego canvas:focus {
+    outline: 3px solid var(--color-acento);
+}
+
+#puntuacion {
     max-width: 8em;
+}
+
+.juego-controles {
+    text-align: center;
+}
+
+.juego .error-campo {
+    color: var(--color-error);
 }
