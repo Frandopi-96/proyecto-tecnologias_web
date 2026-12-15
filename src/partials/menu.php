@@ -20,6 +20,7 @@ $opciones_menu = [
     ["action" => "home",       "texto" => "Inicio",          "nivel" => "todos"],
     ["action" => "listado_actos", "texto" => "Actos",        "nivel" => "todos"],
     ["action" => "juego",      "texto" => "Juego",           "nivel" => "todos"],
+    ["action" => "galeria",    "texto" => "Galería",         "nivel" => "todos"],
 
     // Sin sesión
     ["action" => "form_user",  "texto" => "Registrarse",     "nivel" => "anonimo"],
