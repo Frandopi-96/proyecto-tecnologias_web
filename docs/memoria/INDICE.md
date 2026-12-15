@@ -16,10 +16,17 @@
 ## Errores corregidos (apuntad aquí mientras trabajáis: sirven para el capítulo 5)
 | Fecha | Persona | Error | Cómo se corrigió |
 |---|---|---|---|
+| 2026-11-24 | Iker (C) | En la revisión de `estilo.css`: el foco y el borde de los campos no llegaban al contraste 3:1 | Variables nuevas más oscuras (`--color-borde-campo`, `--color-acento-texto`) en `css/estilo.css` |
+| 2026-11-24 | Iker (C) | Los estilos del menú (`nav`) también se aplicaban al índice de la política legal | Las reglas del menú pasan a `body > nav` en `css/estilo.css` |
 | 2026-11-30 | Paco (D) | Aparecía un "+" suelto encima de la cabecera en todas las páginas | Había un carácter antes de `<?php` en `includedb/gestion_BD.php` (fichero local); se eliminó |
+| 2026-12-01 | Iker (C) | En la compra, los actos agotados salían pegados al precio («12,00 €(agotado)») | Espacio delante de «(agotado)» en `partials/form_compra.php` |
+| 2026-12-01 | Iker (C) | La política legal hablaba de una cookie de preferencias que ya no existía (pasaron a `localStorage`) | Se actualiza el apartado de cookies de `partials/politica_legal.php` |
+| 2026-12-14 | Iker (C) | WordPress no dejaba subir imágenes («Unable to create directory wp-content/uploads») | Crear `wp-content/uploads` con permisos de escritura; documentado en `docs/INSTALACION.md` |
 | 2026-12-14 | Paco (D) | El juego no arrancaba si no cargaba la imagen de fondo | Evento `error` de la imagen: se dibuja un fondo de color y el juego funciona igual (`js/juego.js`) |
 | 2026-12-14 | Paco (D) | Los mensajes "Pulsa Empezar" y "¡Fin de la partida!" no se leían sobre el fondo | Recuadro oscuro semitransparente detrás del texto (`mostrarMensaje` en `js/juego.js`) |
 | 2026-12-14 | Paco (D) | La entrada cambiaba de sitio cada segundo y el juego era demasiado difícil | Ahora cambia cada 2 segundos (`tiempo % 2` en `tictac`, `js/juego.js`) |
 | 2026-12-14 | Paco (D) | El juego no se podía jugar con teclado | Mira que se mueve con las flechas (`keydown`) y disparo con Espacio/Enter; canvas con `tabindex="0"` |
 | 2026-12-14 | Paco (D) | El aviso de cookies usaba `document.cookie` y `hidden`, que no se ven en la asignatura | Pasa a `localStorage` (B4) y `style.display` (tema 3) (`js/cookies.js`, `partials/footer.php`) |
+| 2026-12-15 | Iker (C) | La política legal y el listado de clientes hablaban de una suscripción que se descartó (#20) | Se quita la fila de la política legal y la columna «Suscrito» del listado (con permiso de Juan) |
+| 2026-12-15 | Iker (C) | Al pedir más entradas de las que quedaban, con una libre decía «Solo quedan 1 entradas» | Mensaje en singular cuando queda una (`compra.php`) |
 | 2026-12-15 | Jeremy (B) | En Quiénes somos, con el tema oscuro, los títulos de los tipos de usuario («Si nos visitas sin cuenta»...) eran granates sobre fondo casi negro y no se leían | Regla `html.tema-oscuro .tipos-usuario dt` con el granate claro de los `h2` del tema oscuro (`css/qui_som.css`) |
