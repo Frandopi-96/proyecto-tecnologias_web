@@ -83,3 +83,20 @@
     border-radius: var(--radio);
     cursor: crosshair;
 }
+
+/* «Comprar» y «Volver a los actos» en la misma fila (el resto de <p> van en columna).
+   align-items: center para que el enlace y el botón queden a la misma altura */
+.form-compra .botones {
+    flex-direction: row;
+    flex-wrap: wrap;   /* en pantallas estrechas, el botón que no cabe baja a otra línea */
+    align-items: center;
+    gap: 1rem;
+}
+
+/* «Volver a los actos» en el mismo lado que los botones del formulario, pero más separado
+   porque no envía nada: solo lleva al listado. El margen va a la derecha de «Comprar»
+   (gap de 1rem + 1.5rem) y no a la izquierda del enlace: así, si en el móvil el enlace
+   baja a otra línea, empieza en el borde izquierdo y no queda desplazado */
+.form-compra .botones input[type="submit"] {
+    margin-right: 1.5rem;
+}

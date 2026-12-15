@@ -69,5 +69,15 @@
 
 .form-acto .botones {
     flex-direction: row;
+    flex-wrap: wrap;   /* en pantallas estrechas, el botón que no cabe baja a otra línea */
+    align-items: center;
     gap: 1rem;
+}
+
+/* «Volver a los actos» en el mismo lado que los botones del formulario, pero más separado
+   porque no envía nada: solo lleva al listado. El margen va a la derecha de «Deshacer»
+   (gap de 1rem + 1.5rem) y no a la izquierda del enlace: así, si en el móvil el enlace
+   baja a otra línea, empieza en el borde izquierdo y no queda desplazado */
+.form-acto .botones input[type="reset"] {
+    margin-right: 1.5rem;
 }
