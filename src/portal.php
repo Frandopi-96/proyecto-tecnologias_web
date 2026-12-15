@@ -196,6 +196,9 @@ if ($central == "/partials/home.php") {
     }
 }
 
+// Aside de noticias del WordPress en todas las páginas (persona C): su script va con los de la página
+array_push($js, "js/noticias.js");
+
 // Carga modular de la página
 require_once(dirname(__FILE__) . "/partials/header.php");
 require_once(dirname(__FILE__) . "/partials/menu.php");
@@ -210,5 +213,6 @@ if ($exito_msg !== "") {
 print("<main>\n");
 require_once(dirname(__FILE__) . $central);
 print("</main>\n");
+require_once(dirname(__FILE__) . "/partials/noticias.php");   // después de </main>: columna derecha
 
 require_once(dirname(__FILE__) . "/partials/footer.php");
