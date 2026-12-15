@@ -10,7 +10,7 @@
     <p id="mensaje-galeria">Cargando imágenes...</p>
 
     <figure id="figura-galeria" style="display: none">
-        <img id="imagen-galeria" src="" alt="">
+        <img id="imagen-galeria" src="media/home/generico.svg" alt="">
         <figcaption id="pie-galeria"></figcaption>
     </figure>
 
