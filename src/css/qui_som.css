@@ -21,6 +21,13 @@
     color: var(--color-primario);
 }
 
+/* Tema oscuro: --color-primario no cambia (también es el fondo de la cabecera) y el granate
+ * no se lee sobre el fondo oscuro. Se usa el mismo granate claro que los h2 en
+ * css/tema-oscuro.css. Error encontrado en las pruebas de la issue #15. */
+html.tema-oscuro .tipos-usuario dt {
+    color: #f0a3ad;
+}
+
 .tipos-usuario dd {
     margin: 0.3rem 0 0 1.5rem;
 }
