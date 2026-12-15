@@ -21,7 +21,6 @@ $opciones_menu = [
     ["action" => "listado_actos", "texto" => "Actos",        "nivel" => "todos"],
     ["action" => "juego",      "texto" => "Juego",           "nivel" => "todos"],
     ["action" => "galeria",    "texto" => "Galería",         "nivel" => "todos"],
-    ["action" => "qui_som",    "texto" => "Quiénes somos",   "nivel" => "todos"],
 
     // Sin sesión
     ["action" => "form_user",  "texto" => "Registrarse",     "nivel" => "anonimo"],
