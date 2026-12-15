@@ -384,7 +384,7 @@ tbody tr:nth-child(even) {
 .noticias {
     grid-column: 2;
     align-self: start;
-    width: 18rem;
+    width: 30rem;
     margin: 1rem 2rem 2rem 0;
     padding: 1rem 1.2rem;
     background: var(--color-superficie);
@@ -411,6 +411,29 @@ tbody tr:nth-child(even) {
     display: block;
     color: var(--color-texto-suave);
     font-size: 0.85rem;
+}
+
+/* "Cargando...", sin noticias o error (lo escribe js/noticias.js) */
+#estado-noticias {
+    color: var(--color-texto-suave);
+    margin: 0;
+}
+
+/* Imagen destacada de cada noticia, debajo del título y la fecha.
+ * Todas con la misma proporción (16:9); object-fit recorta lo que sobra sin deformarlas */
+.noticias li img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-top: 0.5rem;
+    border-radius: var(--radio);
+}
+
+.noticias .todas-noticias {
+    margin: 0.8rem 0 0;
+    font-size: 0.9rem;
 }
 
 /* ---------- Pie ---------- */
