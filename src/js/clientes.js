@@ -62,8 +62,7 @@ function pintarClientes(clientes) {
         fila.append(
             crearCelda(cliente.login),
             crearCelda(cliente.email),
-            crearCelda(cliente.rol === "gestor" ? "Gestor" : "Cliente"),
-            crearCelda(cliente.suscrito ? "Sí" : "No")
+            crearCelda(cliente.rol === "gestor" ? "Gestor" : "Cliente")
         );
         cuerpoTabla.append(fila);
     }
