@@ -78,9 +78,13 @@ if ($action == "comprar" && $_SERVER["REQUEST_METHOD"] === "POST" && count($erro
     if (!ctype_digit($cantidad) || (int) $cantidad < 1 || (int) $cantidad > MAX_ENTRADAS) {
         array_push($error_msg, "El número de entradas debe estar entre 1 y " . MAX_ENTRADAS);
     } elseif ($acto !== null && (int) $cantidad > $acto["libres"]) {
-        array_push($error_msg, $acto["libres"] > 0
-            ? "Solo quedan " . $acto["libres"] . " entradas para este acto"
-            : "Las entradas para este acto están agotadas");
+        if ($acto["libres"] == 1) {
+            array_push($error_msg, "Solo queda 1 entrada para este acto");
+        } elseif ($acto["libres"] > 1) {
+            array_push($error_msg, "Solo quedan " . $acto["libres"] . " entradas para este acto");
+        } else {
+            array_push($error_msg, "Las entradas para este acto están agotadas");
+        }
     }
 
     // 3. Firma: "data:image/png;base64,<datos>" (canvas.toDataURL). Se quita la cabecera,

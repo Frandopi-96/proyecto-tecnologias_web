@@ -152,7 +152,92 @@ también de forma automática, y revisando capturas de pantalla.
 | B-Q2 | Cliente / gestor | Abrir «Quiénes somos» | Igual, pero sin «Crear una cuenta» | OK |
 
 ## C — Compra de entradas y diseño (Iker)
-_Pendiente de rellenar._
+Páginas y ficheros: compra con firma (`compra.php`, `partials/form_compra.php`, `js/compra.js`),
+Mis entradas (`partials/mis_entradas.php`, `js/mis_entradas.js`, `api/mis_entradas.php`), aside con
+el tiempo y las noticias (`partials/noticias.php`, `js/tiempo.js`, `js/noticias.js`), política legal
+(`partials/politica_legal.php`) y hoja de estilos común (`css/estilo.css`).
+
+**Cómo se ha probado:** las pruebas de servidor, con peticiones directas (un script de Python que
+hace de navegador sin JavaScript): así se comprueba que PHP valida y aplica los permisos aunque alguien
+se salte el JavaScript. Se ha usado un cliente de prueba creado con el formulario de registro y la
+cuenta de gestor; al terminar se borraron las compras, las firmas y el cliente de prueba.
+Los casos de error del aside (WordPress u Open-Meteo caídos) se han simulado ejecutando el JavaScript
+con Node. Las pruebas de navegador (eventos, teclado, tema oscuro, ventana estrecha) se han hecho en Zen (Firefox).
+
+### Anónimo (sin sesión)
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| C-A1 | Mirar el menú | No tiene «Comprar entradas» ni «Mis entradas» | OK |
+| C-A2 | Escribir a mano `portal.php?action=form_compra` | Login con «Debes iniciar sesión para acceder a esa página» | OK |
+| C-A3 | Enviar una compra (`comprar`) por POST | Se pide iniciar sesión y no se guarda ninguna compra | OK |
+| C-A4 | Escribir a mano `portal.php?action=mis_entradas` | Login con «Debes iniciar sesión…» | OK |
+| C-A5 | Llamar a `api/mis_entradas.php` | 403 `{"error": "Debes iniciar sesión"}` | OK |
+| C-A6 | Abrir la política legal desde el pie | Se ve, con los enlaces a la política de cookies y a Open-Meteo | OK |
+
+### Cliente: compra y firma
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| C-C1 | Mirar el menú | Tiene «Comprar entradas» y «Mis entradas» | OK |
+| C-C2 | Abrir el formulario de compra | Solo salen los actos que no se han celebrado | OK |
+| C-C3 | Pulsar «Comprar» en el listado de actos (`?acto=<id>`) | El formulario sale con ese acto elegido | OK |
+| C-C4 | Comprar 2 entradas con firma | «Compra realizada: 2 entradas para «…»»; la firma queda en `media/firmas/<id>.png` (PNG de 400×150) | OK |
+| C-C5 | Cantidad 0, 11, 1.5 o «abc» (saltándose el JavaScript) | «El número de entradas debe estar entre 1 y 10» | OK |
+| C-C6 | Pedir más entradas de las que quedan | «Solo quedan N entradas para este acto» / «Solo queda 1 entrada…» | OK (corregido, ver INDICE.md) |
+| C-C7 | Comprar las últimas plazas y volver a comprar | «Las entradas para este acto están agotadas» | OK |
+| C-C8 | Mirar un acto agotado en el formulario | Sale desactivado y con «(agotado)» | OK |
+| C-C9 | Enviar sin firma | «Falta la firma: firma dentro del recuadro» | OK |
+| C-C10 | Enviar como firma un texto que no es una imagen | «La firma no es una imagen válida…» (se mira el contenido, no la cabecera) | OK |
+| C-C11 | Enviar una firma de más de 200 KB | «La firma ocupa demasiado…» | OK |
+| C-C12 | Comprar un acto ya celebrado, uno que no existe o `2 OR 1=1` | «Elige un acto de la lista»; no se guarda nada | OK |
+| C-C13 | Cantidad con HTML (`"><script>alert(1)</script>`) | Al volver a mostrar el formulario sale escapada; no se ejecuta | OK |
+| C-C14 | Enviar la compra desde otra web (referer de fuera) | «Acceso no permitido» y se muestra la portada | OK |
+| C-C15 | Escribir a mano `portal.php?action=listado_clientes` | «Autorización no permitida» | OK |
+
+### Cliente: Mis entradas
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| C-C16 | Abrir Mis entradas sin compras | `api/mis_entradas.php` devuelve `[]`; la página dice «Todavía no has comprado entradas» con enlace a la compra | OK |
+| C-C17 | Abrir Mis entradas después de comprar | Cada compra con su acto, fecha, lugar, número y total (2 × 12 € = «24,00 €») | OK |
+| C-C18 | Compra de un acto gratis | Total «Entrada libre» | OK |
+| C-C19 | Compra de un acto ya celebrado | Sale en gris con «Ya celebrado» | OK |
+
+### Gestor
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| C-G1 | Mirar el menú y abrir el formulario de compra | El gestor también puede comprar | OK |
+| C-G2 | Comprar 1 entrada | «Compra realizada…» | OK |
+| C-G3 | Abrir Mis entradas | Solo sus compras, no las de los clientes | OK |
+| C-G4 | El cliente abre Mis entradas | No ve la compra del gestor (el id del cliente sale de la sesión, no de la petición) | OK |
+
+### Aside: el tiempo y las noticias
+| Nº | Rol | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|---|
+| C-N1 | Los tres | Abrir 14 páginas (portada, actos, juego, galería, compra, Mis entradas, perfil, clientes…) | El aside sale una vez, después del contenido y antes del pie | OK |
+| C-N2 | Cualquiera | Abrir cualquier página | 3 noticias con título enlazado, fecha e imagen destacada; «Ahora: N °C» | OK |
+| C-N3 | Cualquiera | WordPress sin entradas | «Todavía no hay noticias.» | OK (simulado) |
+| C-N4 | Cualquiera | WordPress no responde, 404 o respuesta que no es una lista | «No se han podido cargar las noticias.»; el resto de la página funciona | OK (simulado) |
+| C-N5 | Cualquiera | Noticia sin imagen o con la imagen borrada | La noticia sale sin imagen | OK (simulado) |
+| C-N6 | Cualquiera | Título de WordPress con entidades (`&#8220;`) | Se ve el carácter (“), no el código | OK (simulado) |
+| C-N7 | Cualquiera | Open-Meteo no responde o no trae la temperatura | «No se ha podido consultar el tiempo.»; las noticias siguen saliendo | OK (simulado) |
+
+### Eventos del DOM (navegador)
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| C-E1 | Cambiar el acto o la cantidad (`input`) | El total se recalcula; el error del campo aparece o desaparece | OK |
+| C-E2 | Pulsar «Comprar» con campos mal o sin firmar (`submit`) | No se envía; el foco va al primer campo incorrecto | OK |
+| C-E3 | Firmar con el ratón (`mousedown`, `mousemove`, `mouseup`, `mouseleave`) | Se dibuja el trazo; al soltar desaparece el error de la firma | OK |
+| C-E4 | Pulsar «Borrar firma» (`click`) | El recuadro queda en blanco | OK |
+| C-E5 | Firmar con la ventana estrecha (canvas más pequeño) | El trazo sale donde está el ratón | OK |
+| C-E6 | «Actualizar lista» en Mis entradas (`click`) | Se vuelve a pedir la lista | OK |
+
+### Accesibilidad (navegador)
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| C-X1 | Recorrer la compra, Mis entradas y el aside con el teclado | Se llega a todo y se ve el foco (la firma necesita ratón: limitación conocida) | OK |
+| C-X2 | Pulsar en el texto de cada `label` | El cursor va a su campo | OK |
+| C-X3 | Tema oscuro y texto grande (Mi perfil) en todas las páginas de C | Se lee bien y no se descoloca; la firma sigue sobre fondo blanco | OK |
+| C-X4 | Lector de pantalla (Orca) | Anuncia los errores de los campos y los estados «Cargando…» (`aria-live`) | Pendiente |
+| C-X5 | Contraste de los colores de `estilo.css` | Texto AA (4,5:1) y elementos no textuales 3:1 | OK (corregido, ver INDICE.md) |
 
 ## D — Juego, ranking, galería y cookies (Paco)
 _Pendiente de rellenar._
