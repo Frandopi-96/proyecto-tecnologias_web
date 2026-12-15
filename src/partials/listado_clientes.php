@@ -23,7 +23,6 @@
                 <th scope="col">Usuario</th>
                 <th scope="col">Correo electrónico</th>
                 <th scope="col">Rol</th>
-                <th scope="col">Suscrito</th>
             </tr>
         </thead>
         <tbody></tbody>
