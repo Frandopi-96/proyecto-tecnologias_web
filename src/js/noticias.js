@@ -3,12 +3,17 @@
  *
  * Pide las 3 últimas entradas a la API REST de WordPress con peticionJSON (B5 Paso 2),
  * que comprueba respuesta.ok, y pinta cada una como un <li> con el título enlazado y
- * la fecha en un <time> (misma estructura que js/clientes.js).
+ * la fecha en un <time> (misma estructura que js/clientes.js) y, debajo, su imagen
+ * destacada si la tiene.
  * Mensajes: "Cargando...", sin noticias o error de red / servidor.
  *
  * - Los títulos llegan como HTML (title.rendered), con entidades como &#8220;.
  *   Se pasan a texto con DOMParser (no ejecuta scripts) y se pintan con
  *   textContent, nunca con innerHTML.
+ * - La imagen destacada llega en la misma petición gracias a _embed=wp:featuredmedia
+ *   (sin él, WordPress solo da su número y haría falta un fetch más por noticia).
+ *   Lleva alt="" porque es decorativa: el título de la noticia ya está al lado y el
+ *   lector de pantalla lo leería dos veces.
  * - La fecha llega como "2026-12-14T10:30:00": se pasa a "14/12/2026" partiendo
  *   el texto con split, el mismo formato que usa PHP en el resto del portal.
  *
@@ -18,7 +23,7 @@
  */
 
 // Relativa a src/portal.php: el WordPress está en htdocs/EI1036_42/wordpress
-const URL_NOTICIAS = "../../wordpress/?rest_route=/wp/v2/posts&per_page=3";
+const URL_NOTICIAS = "../../wordpress/?rest_route=/wp/v2/posts&per_page=3&_embed=wp:featuredmedia";
 
 const listaNoticias = document.querySelector("#lista-noticias");
 const estadoNoticias = document.querySelector("#estado-noticias");
@@ -59,7 +64,29 @@ function formatearFecha(fechaWordpress) {
     return Number(partes[2]) + "/" + Number(partes[1]) + "/" + partes[0];
 }
 
-/** Crea el <li> de una noticia: título enlazado y fecha */
+/**
+ * Datos de la imagen destacada de una noticia, o null si no tiene.
+ * Se usa la copia "medium_large" (768 px de ancho) o "large" que genera WordPress,
+ * que se ve nítida a todo el ancho del aside; si no existen (imagen pequeña), la original.
+ */
+function imagenDestacada(noticia) {
+    if (!noticia._embedded || !noticia._embedded["wp:featuredmedia"]) {
+        return null;
+    }
+    const medio = noticia._embedded["wp:featuredmedia"][0];
+    if (!medio || !medio.source_url) {
+        return null;   // imagen borrada o privada: WordPress envía un error en su lugar
+    }
+    const detalles = medio.media_details || {};
+    const tamanos = detalles.sizes || {};
+    const copia = tamanos.medium_large || tamanos.large;
+    if (copia) {
+        return { url: copia.source_url, ancho: copia.width, alto: copia.height };
+    }
+    return { url: medio.source_url, ancho: detalles.width, alto: detalles.height };
+}
+
+/** Crea el <li> de una noticia: título enlazado, fecha y, si tiene, su imagen */
 function crearNoticia(noticia) {
     const elemento = document.createElement("li");
 
@@ -72,6 +99,19 @@ function crearNoticia(noticia) {
     fecha.textContent = formatearFecha(noticia.date);
 
     elemento.append(enlace, fecha);
+
+    const imagen = imagenDestacada(noticia);
+    if (imagen !== null) {
+        const img = document.createElement("img");
+        img.src = imagen.url;
+        img.alt = "";                  // decorativa: el título ya dice de qué va
+        if (imagen.ancho && imagen.alto) {
+            img.width = imagen.ancho;  // con width y height la página no salta al cargarla
+            img.height = imagen.alto;
+        }
+        img.loading = "lazy";
+        elemento.append(img);
+    }
     return elemento;
 }
 
