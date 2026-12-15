@@ -55,8 +55,9 @@ html.tema-oscuro footer {
     color: #d9cbb8;
 }
 
-/* «Deshacer» (estilo.css): contorno granate claro, como los títulos y enlaces */
-html.tema-oscuro input[type="reset"] {
+/* «Deshacer» y .boton-secundario (estilo.css): contorno granate claro, como los títulos y enlaces */
+html.tema-oscuro input[type="reset"],
+html.tema-oscuro .boton-secundario {
     color: #f0a3ad;
     border-color: #f0a3ad;
 }

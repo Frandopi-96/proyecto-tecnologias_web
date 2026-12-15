@@ -11,6 +11,8 @@
  *   en el <canvas> (B4); al enviar, la firma va en el campo oculto "firma".
  * - Si PHP encuentra errores, se vuelve a mostrar con el acto y la cantidad escritos,
  *   escapados con htmlspecialchars (Tema 2). La firma hay que repetirla.
+ * - Enlace «Volver a los actos» (clase .boton-secundario de estilo.css) junto a «Comprar»,
+ *   para volver al listado sin subir al menú (lo añadió Jeremy, persona B).
  *
  * @author Iker (persona C)
  */
@@ -19,6 +21,7 @@
     <h2 id="titulo-compra">Comprar entradas</h2>
 <?php if (count($actos) == 0): ?>
     <p>Ahora mismo no hay actos a la venta.</p>
+    <p><a href="portal.php?action=listado_actos" class="boton-secundario">Volver a los actos</a></p>
 <?php else: ?>
     <p>Los campos marcados con * son obligatorios.</p>
     <form id="form_compra" action="portal.php?action=comprar" method="POST">
@@ -70,6 +73,9 @@
 
         <p class="botones">
             <input type="submit" value="Comprar">
+            <!-- Para no tener que subir al menú: un enlace normal (funciona sin JavaScript).
+                 Sale siempre, también después de un error o de una compra -->
+            <a href="portal.php?action=listado_actos" class="boton-secundario">Volver a los actos</a>
         </p>
     </form>
 <?php endif; ?>
