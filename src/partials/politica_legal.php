@@ -129,6 +129,9 @@
     <h3>A quién se los damos</h3>
     <p>A nadie. Los datos se guardan en el servidor del propio proyecto y no se ceden ni se venden
         a terceros.</p>
+    <p>El tiempo en Castelló que aparece en el lateral lo pide tu navegador directamente a
+        <a href="https://open-meteo.com/">Open-Meteo</a>, un servicio externo y gratuito. Como cualquier
+        web que visitas, recibe tu dirección IP, pero el portal no le envía ningún dato tuyo.</p>
 
     <h3>Cómo los protegemos</h3>
     <p>Las contraseñas se guardan cifradas, las consultas a la base de datos están preparadas para
