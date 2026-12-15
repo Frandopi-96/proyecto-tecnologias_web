@@ -135,6 +135,8 @@ if ($es_modificacion && $fecha_guardada < $fecha_minima) {
         <p class="botones">
             <input type="submit" value="<?php print($es_modificacion ? "Guardar cambios" : "Crear acto"); ?>">
             <input type="reset" value="Deshacer">
+            <!-- Para no tener que subir al menú: un enlace normal (funciona sin JavaScript) -->
+            <a href="portal.php?action=listado_actos" class="boton-secundario">Volver a los actos</a>
         </p>
     </form>
 </section>

@@ -111,6 +111,16 @@ también de forma automática, y revisando capturas de pantalla.
 | B-G23 | Borrar con `id=abc` / con un id que no existe | 400 / 404 con su mensaje | OK |
 | B-G24 | Abrir `instalar.php` como gestor | 200; dice que las tablas ya existían y no duplica los actos | OK |
 
+### Enlace «Volver a los actos» (formulario de actos y compra de entradas)
+| Nº | Rol | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|---|
+| B-N1 | Cliente | En Actos, «Comprar» en una tarjeta | El formulario de compra tiene «Volver a los actos» a continuación de «Comprar», algo más separado | OK |
+| B-N2 | Cliente | Entrar en «Comprar entradas» desde el menú y pulsar el enlace | También sale, y lleva al listado de actos (no a la página anterior) | OK |
+| B-N3 | Gestor | «Nuevo acto» y «Modificar» | Sale a continuación de «Guardar cambios» y «Deshacer», algo más separado, y lleva al listado | OK |
+| B-N4 | Gestor | Llegar al enlace con Tab y pulsar Enter | El foco se ve y lleva al listado | OK |
+| B-N5 | Gestor | Tema oscuro | Contorno granate claro, igual que «Deshacer» | OK |
+| B-N6 | Cliente / gestor | Pantalla de móvil | Los botones no se salen: si no caben, «Volver a los actos» baja a otra línea, alineado a la izquierda | OK |
+
 ### Búsqueda (cualquier rol)
 | Nº | Qué se hace | Resultado esperado | Resultado |
 |---|---|---|---|

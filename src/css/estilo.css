@@ -294,9 +294,11 @@ input[type="submit"]:hover {
     background: var(--color-primario-oscuro);
 }
 
-/* Botón secundario: «Deshacer» de los formularios (input type="reset").
+/* Botón secundario: «Deshacer» de los formularios (input type="reset") y enlaces con
+   aspecto de botón secundario (<a class="boton-secundario">, p. ej. «Volver a los actos»).
    Contorno en lugar de relleno para que no compita con el botón de enviar. */
-input[type="reset"] {
+input[type="reset"],
+.boton-secundario {
     display: inline-block;
     background: transparent;
     color: var(--color-primario);
@@ -304,10 +306,12 @@ input[type="reset"] {
     border-radius: var(--radio);
     padding: calc(0.55rem - 2px) calc(1.1rem - 2px);   /* misma altura que el botón principal */
     font: 600 1rem var(--fuente-texto);
+    text-decoration: none;   /* en un enlace, sin subrayado */
     cursor: pointer;
 }
 
-input[type="reset"]:hover {
+input[type="reset"]:hover,
+.boton-secundario:hover {
     background: var(--color-fondo-alterno);
 }
 
