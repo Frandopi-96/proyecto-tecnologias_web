@@ -1,0 +1,62 @@
+/*
+ * Estilos de la página Qui som (partials/qui_som.php). Issue #34.
+ * Solo colores de css/estilo.css (var(--color-...)): así la página también se ve
+ * bien con el tema oscuro (css/tema-oscuro.css cambia esas variables).
+ * Medidas en rem: crecen con el tamaño de texto elegido en el perfil.
+ *
+ * @author Jeremy (persona B)
+ */
+
+/* Bloques centrados y con un ancho de lectura cómodo, como los de la portada */
+.qui-som {
+    max-width: 60rem;
+    margin: 0 auto 2rem;
+    padding: 0 1rem;
+}
+
+/* Tipos de usuario: el término en negrita y la descripción debajo, con sangría */
+.tipos-usuario dt {
+    margin-top: 1rem;
+    font-weight: 700;
+    color: var(--color-primario);
+}
+
+.tipos-usuario dd {
+    margin: 0.3rem 0 0 1.5rem;
+}
+
+/* El equipo: una tarjeta por persona; se colocan solas en 1, 2 o 4 columnas según el ancho */
+.equipo {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1.5rem;
+}
+
+.equipo article {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1.2rem;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-top: 5px solid var(--color-primario);   /* como las tarjetas de los actos */
+}
+
+.equipo h3 {
+    margin: 0 0 0.3rem;
+}
+
+.equipo .parte {
+    margin: 0 0 0.6rem;
+    color: var(--color-acento-texto);   /* dorado oscuro: contraste suficiente sobre la tarjeta */
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+}
+
+.qui-som address {
+    font-style: normal;   /* <address> sale en cursiva por defecto */
+    margin: 0.5rem 0;
+}
