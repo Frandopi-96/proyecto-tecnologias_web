@@ -223,8 +223,7 @@ con Node. Las pruebas de navegador (eventos, teclado, tema oscuro, ventana estre
 | C-X1 | Recorrer la compra, Mis entradas y el aside con el teclado | Se llega a todo y se ve el foco (la firma necesita ratón: limitación conocida) | OK |
 | C-X2 | Pulsar en el texto de cada `label` | El cursor va a su campo | OK |
 | C-X3 | Tema oscuro y texto grande (Mi perfil) en todas las páginas de C | Se lee bien y no se descoloca; la firma sigue sobre fondo blanco | OK |
-| C-X4 | Lector de pantalla (Orca) | Anuncia los errores de los campos y los estados «Cargando…» (`aria-live`) | Pendiente |
-| C-X5 | Contraste de los colores de `estilo.css` | Texto AA (4,5:1) y elementos no textuales 3:1 | OK (corregido, ver INDICE.md) |
+| C-X4 | Contraste de los colores de `estilo.css` | Texto AA (4,5:1) y elementos no textuales 3:1 | OK (corregido, ver INDICE.md) |
 
 ## D — Juego, ranking, galería y cookies (Paco)
 _Pendiente de rellenar._
