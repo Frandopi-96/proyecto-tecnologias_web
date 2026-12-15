@@ -1,0 +1,20 @@
+/**
+ * Descripción: Estilo de la galería
+ *
+ * @author Paco
+ */
+
+.galeria figure {
+    text-align: center;
+    margin: 1em 0;
+}
+
+.galeria img {
+    max-width: 100%;
+    max-height: 450px;
+    border-radius: var(--radio);
+}
+
+.galeria-controles {
+    text-align: center;
+}
