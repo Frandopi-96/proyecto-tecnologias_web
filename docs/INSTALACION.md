@@ -17,6 +17,11 @@ Basado en los Seminarios 1 y 2 y en el Tema 2 (apartado 9, PDO). Ejemplos con XA
    - Crea 3-4 **entradas** (noticias culturales).
    - Sube a Medios las **8 imágenes de la galería** que están en `src/media/galeria/`, cada una
      con su **texto alternativo** (tabla de abajo). Así todos veis la misma galería.
+     Antes, deja que Apache pueda guardarlas:
+     ```bash
+     mkdir -p /opt/lampp/htdocs/EI1036_42/wordpress/wp-content/uploads
+     chmod 777 /opt/lampp/htdocs/EI1036_42/wordpress/wp-content/uploads
+     ```
    - Comprueba: <http://localhost/EI1036_42/wordpress/?rest_route=/wp/v2/posts> devuelve JSON.
 
 ### Imágenes de la galería
@@ -32,6 +37,8 @@ Fotos de Unsplash (licencia Unsplash: uso gratuito). Citarlas en la bibliografí
 | `danza.jpg` | Bailarina de ballet | Hudson Hintze | <https://unsplash.com/es/fotos/fotografia-de-bailarina-bailando-pzgn0feLJwg> |
 | `cine.jpg` | Sala de cine vacía con pantalla | Peter Herrmann | <https://unsplash.com/es/fotos/sala-de-cine-vintage-vacia-con-pantalla-R5afJZi-NvY> |
 | `cantante.jpg` | Cantante con micrófono en un concierto | Austin Neill | <https://unsplash.com/es/fotos/persona-que-sostiene-el-microfono-kd5OtJ-ubIE> |
+| `cuentacuentos.jpg` | Libros infantiles al lado de un peluche | kaboompics | <Foto de kaboompics de Pexels: https://www.pexels.com/es-es/foto/libros-oso-de-peluche-osito-de-peluche-juguetes-4887203/> |
+
 
 ### Dónde tiene que estar WordPress
 El aside y la galería piden los datos con la ruta relativa `../../wordpress/` desde `src/`:
@@ -93,3 +100,4 @@ actos de ejemplo. La página dice qué tablas ha creado y cuántos actos ha inse
 | Página en blanco | Activa `ini_set('display_errors', 1);` y mira el error |
 | El aside o la galería no cargan | WordPress sin entradas/imágenes o URL de la API REST mal escrita |
 | No se guardan firmas/avatares/imágenes de actos | Faltan permisos en `media/firmas`, `media/avatares` o `media/actos` |
+| WordPress: "Unable to create directory wp-content/uploads/..." al subir una imagen | Falta la carpeta `wp-content/uploads` con permisos de escritura (ver el paso 5 de WordPress) |
