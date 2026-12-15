@@ -159,6 +159,10 @@ switch ($action) {
     case "cookies":
         $central = "/partials/cookies.php";
         break;
+    case "qui_som":            // página estática para todos: el portal y el grupo (persona B)
+        $central = "/partials/qui_som.php";
+        array_push($css, "css/qui_som.css");
+        break;
     case "juego":
         $central = "/partials/juego.php";
         array_push($js, "js/juego.js");
