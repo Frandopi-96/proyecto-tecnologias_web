@@ -15,8 +15,29 @@ Basado en los Seminarios 1 y 2 y en el Tema 2 (apartado 9, PDO). Ejemplos con XA
 4. Abre <http://localhost/EI1036_42/wordpress/> y completa la instalación.
 5. Para el aside y la galería (API REST, Tema 4), desde el escritorio de WordPress:
    - Crea 3-4 **entradas** (noticias culturales).
-   - Sube 5-6 **imágenes** a Medios (galería).
+   - Sube a Medios las **8 imágenes de la galería** que están en `src/media/galeria/`, cada una
+     con su **texto alternativo** (tabla de abajo). Así todos veis la misma galería.
    - Comprueba: <http://localhost/EI1036_42/wordpress/?rest_route=/wp/v2/posts> devuelve JSON.
+
+### Imágenes de la galería
+Fotos de Unsplash (licencia Unsplash: uso gratuito). Citarlas en la bibliografía de la memoria.
+
+| Fichero | Texto alternativo | Autor | Original |
+|---|---|---|---|
+| `concierto-publico.jpg` | Público en un concierto | Evgeniy Smersh | <https://unsplash.com/es/fotos/una-gran-multitud-de-personas-en-un-concierto-SA79HCaxNeM> |
+| `concierto-rock.jpg` | Banda de rock tocando en el escenario | Sebastian Ervi | <https://unsplash.com/es/fotos/banda-de-rock-en-el-escenario-uCZVEo8iT9Q> |
+| `teatro.jpg` | Escenario de teatro con telón rojo | nooooodles 1337 | <https://unsplash.com/es/fotos/escenario-de-cortina-roja-m3th3rIQ9-w> |
+| `opera.jpg` | Escenario de ópera con decoración dorada | Alexandr Istomin | <https://unsplash.com/es/fotos/un-escenario-adornado-de-oro-y-rojo-con-cortinas-rojas-f78PJNzR0bs> |
+| `orquesta.jpg` | Orquesta ensayando en el escenario | Myznik Egor | <https://unsplash.com/es/fotos/musicos-tocando-instrumentos-en-el-escenario-durante-los-ensayos-h31H2oCMQQo> |
+| `danza.jpg` | Bailarina de ballet | Hudson Hintze | <https://unsplash.com/es/fotos/fotografia-de-bailarina-bailando-pzgn0feLJwg> |
+| `cine.jpg` | Sala de cine vacía con pantalla | Peter Herrmann | <https://unsplash.com/es/fotos/sala-de-cine-vintage-vacia-con-pantalla-R5afJZi-NvY> |
+| `cantante.jpg` | Cantante con micrófono en un concierto | Austin Neill | <https://unsplash.com/es/fotos/persona-que-sostiene-el-microfono-kd5OtJ-ubIE> |
+
+### Dónde tiene que estar WordPress
+El aside y la galería piden los datos con la ruta relativa `../../wordpress/` desde `src/`:
+WordPress tiene que estar **en la misma carpeta que el repositorio** (como en el esquema del paso 3).
+Si lo tienes en otro sitio, crea un enlace en la carpeta que contiene el repo, por ejemplo:
+`ln -s /ruta/a/tu/wordpress wordpress`.
 
 ## 3. El portal (este repositorio)
 Apache solo sirve lo que está dentro de `htdocs`, así que clona el repo ahí:
