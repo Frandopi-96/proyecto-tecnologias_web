@@ -27,6 +27,17 @@
  * sin recargar la página. Si no se puede borrar (por ejemplo, tiene entradas vendidas),
  * se muestra el motivo que envía el servidor.
  *
+ * Búsqueda (issue #13): el formulario #filtros-actos (desde, hasta y lugar) no se envía.
+ * Sus eventos vuelven a pedir la lista con los filtros en la URL del fetch
+ * (api/actos.php?desde=...&hasta=...&lugar=...), sin recargar la página:
+ *   - "change" en las fechas: se busca en cuanto se elige el día;
+ *   - "input" en el lugar: se espera a que se deje de escribir (ESPERA_LUGAR ms, con
+ *     setTimeout/clearTimeout, Tema 4) para no hacer una petición por cada letra;
+ *   - "submit" (Enter): se cancela el envío con preventDefault y se busca ya;
+ *   - "reset" (Quitar filtros): se vacían los campos y se lista todo otra vez.
+ * Si llegan respuestas desordenadas (una petición antigua tarda más que una nueva), solo
+ * se pinta la de la última petición: cada una lleva un número y se descartan las viejas.
+ *
  * Las fechas, el precio y la imagen llegan ya preparados desde PHP: aquí solo se pintan.
  * Se carga en el <head> con defer: cuando se ejecuta, el DOM ya existe.
  *
@@ -37,6 +48,10 @@ const seccionActos = document.querySelector(".listado-actos");
 const listaActos = document.querySelector("#lista-actos");
 const estadoActos = document.querySelector("#estado-actos");
 const botonActualizarActos = document.querySelector("#actualizar-actos");
+const formFiltros = document.querySelector("#filtros-actos");
+const ESPERA_LUGAR = 300;       // ms sin escribir en "Lugar" antes de buscar
+let temporizadorLugar = null;   // el setTimeout pendiente de "Lugar" (para poder cancelarlo)
+let numPeticion = 0;            // número de la última petición de la lista
 const rol = seccionActos.dataset.rol;                       // "anonimo", "client" o "gestor"
 const conSesion = (rol === "client" || rol === "gestor");   // el gestor también puede comprar
 
@@ -190,19 +205,62 @@ function crearTarjeta(acto) {
     return tarjeta;
 }
 
+/** ¿Hay algún filtro escrito? (trim: unos espacios en "Lugar" no cuentan) */
+function hayFiltros() {
+    return formFiltros.desde.value !== "" || formFiltros.hasta.value !== ""
+        || formFiltros.lugar.value.trim() !== "";
+}
+
+/**
+ * URL de la API con los filtros que tengan valor, p. ej. "api/actos.php?desde=2027-01-01&lugar=teatre".
+ * URLSearchParams (Tema 4) escribe los parámetros con el formato de una URL: si el lugar
+ * lleva espacios, tildes o "&", los codifica para que no rompan la dirección.
+ */
+function urlActos() {
+    const parametros = new URLSearchParams();
+    if (formFiltros.desde.value !== "") parametros.append("desde", formFiltros.desde.value);
+    if (formFiltros.hasta.value !== "") parametros.append("hasta", formFiltros.hasta.value);
+    if (formFiltros.lugar.value.trim() !== "") parametros.append("lugar", formFiltros.lugar.value.trim());
+    const consulta = parametros.toString();
+    return consulta === "" ? "api/actos.php" : "api/actos.php?" + consulta;
+}
+
+/**
+ * Las fechas "desde" y "hasta", ¿tienen sentido? Si "desde" es posterior a "hasta" no se
+ * pregunta al servidor (que también lo comprueba): se marca el campo y se explica.
+ */
+function filtrosValidos() {
+    const desde = formFiltros.desde.value;
+    const hasta = formFiltros.hasta.value;
+    const error = (desde !== "" && hasta !== "" && desde > hasta);   // AAAA-MM-DD: se comparan como texto
+    formFiltros.hasta.setAttribute("aria-invalid", error ? "true" : "false");
+    if (error) {
+        estadoActos.textContent = "La fecha «hasta» no puede ser anterior a «desde».";
+    }
+    return !error;
+}
+
 /** Vacía la lista y la rellena con los actos recibidos */
 function pintarActos(actos) {
     listaActos.replaceChildren();   // borra las tarjetas de una carga anterior
 
     if (actos.length === 0) {
-        estadoActos.textContent = "Todavía no hay ningún acto.";
+        estadoActos.textContent = hayFiltros()
+            ? "Ningún acto coincide con la búsqueda."
+            : "Todavía no hay ningún acto.";
         return;
     }
 
     for (const acto of actos) {
         listaActos.append(crearTarjeta(acto));
     }
-    estadoActos.textContent = actos.length === 1 ? "1 acto." : actos.length + " actos.";
+    if (hayFiltros()) {
+        estadoActos.textContent = actos.length === 1
+            ? "1 acto coincide con la búsqueda."
+            : actos.length + " actos coinciden con la búsqueda.";
+    } else {
+        estadoActos.textContent = actos.length === 1 ? "1 acto." : actos.length + " actos.";
+    }
 }
 
 /**
@@ -210,15 +268,24 @@ function pintarActos(actos) {
  * mensaje (opcional): texto que se pone delante del número de actos, p. ej. "Acto ... borrado".
  */
 async function cargarActos(mensaje = "") {
+    if (!filtrosValidos()) {
+        listaActos.replaceChildren();
+        return;
+    }
+    numPeticion++;
+    const estaPeticion = numPeticion;   // si al volver ya no es la última, se descarta
+
     estadoActos.textContent = "Cargando los actos...";
     botonActualizarActos.disabled = true;   // evita pedirlos dos veces a la vez
     try {
-        const actos = await peticionJSON("api/actos.php");   // GET: sin opciones
+        const actos = await peticionJSON(urlActos());   // GET con los filtros: sin opciones
+        if (estaPeticion !== numPeticion) return;      // ha llegado tarde: hay otra más nueva
         pintarActos(actos);
         if (mensaje !== "") {
             estadoActos.textContent = mensaje + ". " + estadoActos.textContent;
         }
     } catch (error) {
+        if (estaPeticion !== numPeticion) return;
         listaActos.replaceChildren();
         estadoActos.textContent = mensajeError(error);
     } finally {
@@ -226,6 +293,34 @@ async function cargarActos(mensaje = "") {
     }
 }
 
+// ---------- Eventos ----------
+
 // Función flecha: si se pasara cargarActos directamente, recibiría el evento como "mensaje"
 botonActualizarActos.addEventListener("click", () => cargarActos());
+
+// Fechas: se busca en cuanto se elige un día (o se borra)
+formFiltros.desde.addEventListener("change", () => cargarActos());
+formFiltros.hasta.addEventListener("change", () => cargarActos());
+
+// Lugar: cada letra cancela la espera anterior y empieza otra; se busca cuando pasan
+// ESPERA_LUGAR ms sin escribir
+formFiltros.lugar.addEventListener("input", () => {
+    clearTimeout(temporizadorLugar);
+    temporizadorLugar = setTimeout(() => cargarActos(), ESPERA_LUGAR);
+});
+
+// Enter en un campo: el formulario no se envía (recargaría la página); se busca ya
+formFiltros.addEventListener("submit", (event) => {
+    event.preventDefault();
+    clearTimeout(temporizadorLugar);
+    cargarActos();
+});
+
+// Quitar filtros: el evento "reset" llega ANTES de que el navegador vacíe los campos, así
+// que la búsqueda se deja para justo después con setTimeout(..., 0)
+formFiltros.addEventListener("reset", () => {
+    clearTimeout(temporizadorLugar);
+    setTimeout(() => cargarActos(), 0);
+});
+
 cargarActos();   // primera carga, nada más abrir la página

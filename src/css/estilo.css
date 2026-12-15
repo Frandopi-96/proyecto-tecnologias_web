@@ -294,6 +294,23 @@ input[type="submit"]:hover {
     background: var(--color-primario-oscuro);
 }
 
+/* Botón secundario: «Deshacer» de los formularios (input type="reset").
+   Contorno en lugar de relleno para que no compita con el botón de enviar. */
+input[type="reset"] {
+    display: inline-block;
+    background: transparent;
+    color: var(--color-primario);
+    border: 2px solid var(--color-primario);
+    border-radius: var(--radio);
+    padding: calc(0.55rem - 2px) calc(1.1rem - 2px);   /* misma altura que el botón principal */
+    font: 600 1rem var(--fuente-texto);
+    cursor: pointer;
+}
+
+input[type="reset"]:hover {
+    background: var(--color-fondo-alterno);
+}
+
 /* ---------- Formularios ---------- */
 label {
     font-weight: 600;

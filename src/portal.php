@@ -162,7 +162,13 @@ switch ($action) {
     case "juego":
         $central = "/partials/juego.php";
         array_push($js, "js/juego.js");
+        array_push($js, "js/puntuacion.js");
         array_push($css, "css/juego.css");
+        break;
+    case "galeria":
+        $central = "/partials/galeria.php";
+        array_push($js, "js/galeria.js");
+        array_push($css, "css/galeria.css");
         break;
     default:
         array_push($error_msg, "Opción no correcta");

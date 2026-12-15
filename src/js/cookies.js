@@ -7,11 +7,11 @@
 const avisoCookies = document.getElementById("aviso-cookies");
 const botonAceptar = document.getElementById("aceptar-cookies");
 
-if (!document.cookie.includes("cookies_aceptadas=1")) {
-    avisoCookies.hidden = false;
+if (localStorage.getItem("cookies_aceptadas") != "1") {
+    avisoCookies.style.display = "";
 }
 
 botonAceptar.addEventListener("click", function () {
-    document.cookie = "cookies_aceptadas=1; max-age=31536000; path=/";
-    avisoCookies.hidden = true;
+    localStorage.setItem("cookies_aceptadas", "1");
+    avisoCookies.style.display = "none";
 });

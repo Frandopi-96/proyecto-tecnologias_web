@@ -54,3 +54,9 @@ html.tema-oscuro body > nav .bienvenida,
 html.tema-oscuro footer {
     color: #d9cbb8;
 }
+
+/* «Deshacer» (estilo.css): contorno granate claro, como los títulos y enlaces */
+html.tema-oscuro input[type="reset"] {
+    color: #f0a3ad;
+    border-color: #f0a3ad;
+}

@@ -39,9 +39,9 @@
             </tr>
             <tr>
                 <td>cookies_aceptadas</td>
-                <td>Cookie</td>
+                <td>localStorage</td>
                 <td>Recordar que has aceptado el aviso de cookies</td>
-                <td>1 año</td>
+                <td>Hasta que la borres</td>
             </tr>
             <tr>
                 <td>&lt;usuario&gt;Tema, &lt;usuario&gt;TamanoTexto</td>
