@@ -16,6 +16,8 @@
  *   JavaScript (Tema 1). js/actos.js valida con eventos del DOM (Tema 3) y escribe el
  *   mensaje en el <span class="error-campo"> de cada campo. actos.php lo vuelve a validar.
  * - Todo lo que viene de la BD o del usuario se escapa con htmlspecialchars (Tema 2).
+ * - <canvas id="vista-imagen">: vista previa de la imagen antes de enviar el formulario
+ *   (B4 Pas 4). Solo se ve en el navegador: al servidor se sube el fichero original.
  *
  * @author Jeremy (persona B)
  */
@@ -108,8 +110,6 @@ if ($es_modificacion && $fecha_guardada < $fecha_minima) {
             <label for="imagen">Imagen *</label>
 <?php if ($acto["imagen"] !== null) { ?>
             <!-- Modificación con imagen: si no se elige otra, se conserva la actual -->
-            <img src="<?php print(htmlspecialchars($acto["imagen"])); ?>" alt="Imagen actual del acto"
-                 class="imagen-actual" width="160">
             <input type="file" id="imagen" name="imagen" accept="image/png, image/jpeg"
                    aria-describedby="ayuda-imagen error-imagen">
             <small id="ayuda-imagen">PNG o JPEG, máximo 2 MB. Déjalo vacío para conservar la actual</small>
@@ -119,6 +119,14 @@ if ($es_modificacion && $fecha_guardada < $fecha_minima) {
             <small id="ayuda-imagen">PNG o JPEG, máximo 2 MB</small>
 <?php } ?>
             <span class="error-campo" id="error-imagen" aria-live="polite"></span>
+            <!-- Vista previa de la imagen (B4 Pas 4): la dibuja js/actos.js. data-actual es la
+                 imagen que ya tiene el acto (vacío en el alta). role="img" + aria-label: el
+                 lector de pantalla lo anuncia como una imagen y js/actos.js cambia el texto. -->
+            <canvas id="vista-imagen" width="320" height="180" role="img"
+                    aria-label="Todavía no se ha elegido ninguna imagen"
+                    data-actual="<?php print(htmlspecialchars($acto["imagen"] ?? "")); ?>">
+                Vista previa de la imagen del acto
+            </canvas>
         </p>
         <p class="botones">
             <input type="submit" value="<?php print($es_modificacion ? "Guardar cambios" : "Crear acto"); ?>">

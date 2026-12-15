@@ -54,10 +54,15 @@
     border: 2px solid var(--color-error);
 }
 
-/* Imagen actual del acto (modificación) */
-.form-acto .imagen-actual {
+/* Vista previa de la imagen (canvas de 320x180 que dibuja js/actos.js). El fondo se ve
+ * en los huecos que deja una imagen que no es 16:9 y cuando no hay imagen.
+ * max-width + height auto: en pantallas estrechas se encoge sin deformarse. */
+.form-acto #vista-imagen {
+    align-self: flex-start;   /* el <p> es flex en columna: sin esto se estiraría a todo el ancho */
+    max-width: 100%;
     height: auto;
     margin: 0.3rem 0;
+    background: var(--color-fondo-alterno);
     border: 1px solid var(--color-borde);
     border-radius: var(--radio);
 }
