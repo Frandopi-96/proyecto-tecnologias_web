@@ -91,13 +91,14 @@ también de forma automática, y revisando capturas de pantalla.
 ### Gestor: vista previa de la imagen en Canvas (B4 Pas 4)
 | Nº | Qué se hace | Resultado esperado | Resultado |
 |---|---|---|---|
-| B-V1 | Abrir «Nuevo acto» | El recuadro de la vista previa está vacío | OK |
-| B-V2 | Elegir una foto vertical (`change`) | Se dibuja entera y centrada, con huecos a los lados: no se deforma | OK |
+| B-V1 | Abrir «Nuevo acto» | No sale la vista previa: un recuadro vacío no ocupa sitio | OK |
+| B-V2 | Elegir una foto vertical (`change`) | Aparece «Vista previa:» con la foto entera y centrada, con huecos a los lados: no se deforma | OK |
 | B-V3 | Elegir otra imagen | Sustituye a la anterior, sin restos | OK |
-| B-V4 | Elegir un fichero que no es una imagen | La vista previa se queda vacía y sale el error junto al campo | OK |
-| B-V5 | «Deshacer» en el alta | La vista previa vuelve a quedar vacía | OK |
+| B-V4 | Elegir un fichero que no es una imagen | La vista previa se oculta y sale el error junto al campo | OK |
+| B-V5 | «Deshacer» en el alta | La vista previa se vuelve a ocultar | OK |
 | B-V6 | Abrir «Modificar» en un acto con imagen | Se dibuja la imagen actual del acto | OK |
 | B-V7 | Elegir otra imagen y pulsar «Deshacer» en la modificación | Vuelve la imagen actual | OK |
+| B-V7b | Abrir «Modificar» en un acto sin imagen guardada | No sale la vista previa hasta elegir una imagen | OK |
 | B-V8 | Pantalla de móvil | La vista previa cabe y mantiene la proporción | OK |
 
 ### Gestor: borrado
