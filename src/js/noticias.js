@@ -1,9 +1,9 @@
 /*
  * Aside asíncrono con las noticias del WordPress. Issue #23 (Tema 4: fetch + API REST).
  *
- * Pide las 3 últimas entradas a la API REST de WordPress, comprueba respuesta.ok
- * y pinta cada una como un <li> con el título enlazado y la fecha en un <time>
- * (misma estructura que js/clientes.js y js/mis_entradas.js).
+ * Pide las 3 últimas entradas a la API REST de WordPress con peticionJSON (B5 Paso 2),
+ * que comprueba respuesta.ok, y pinta cada una como un <li> con el título enlazado y
+ * la fecha en un <time> (misma estructura que js/clientes.js).
  * Mensajes: "Cargando...", sin noticias o error de red / servidor.
  *
  * - Los títulos llegan como HTML (title.rendered), con entidades como &#8220;.
@@ -22,6 +22,29 @@ const URL_NOTICIAS = "../../wordpress/?rest_route=/wp/v2/posts&per_page=3";
 
 const listaNoticias = document.querySelector("#lista-noticias");
 const estadoNoticias = document.querySelector("#estado-noticias");
+
+/**
+ * Pide una URL y devuelve su JSON ya convertido (peticionJSON de B5 Paso 2, vista en teoría).
+ * Es la misma versión que js/clientes.js, js/listado_actos.js y js/perfil.js: este script
+ * va en todas las páginas, así que en esas se declara dos veces, y por eso tiene que ser
+ * idéntica y declararse con "function" (con const, el navegador daría error al repetirla).
+ */
+async function peticionJSON(url, opciones = {}) {
+    const respuesta = await fetch(url, opciones);
+    let datos = null;
+    try {
+        datos = await respuesta.json();
+    } catch (e) {
+        // la respuesta no era JSON: datos se queda en null
+    }
+    if (!respuesta.ok) {
+        throw new Error(datos !== null && datos.error ? datos.error : "Error " + respuesta.status + " del servidor");
+    }
+    if (datos === null) {
+        throw new Error("La respuesta del servidor no es válida");
+    }
+    return datos;
+}
 
 /** Convierte el HTML del título de WordPress en texto plano (&#8220; -> “) */
 function textoPlano(html) {
@@ -73,11 +96,7 @@ function pintarNoticias(noticias) {
 /** Pide las noticias al WordPress y las muestra; si algo falla, avisa */
 async function cargarNoticias() {
     try {
-        const respuesta = await fetch(URL_NOTICIAS);
-        if (!respuesta.ok) {
-            throw new Error("Error " + respuesta.status);
-        }
-        const noticias = await respuesta.json();
+        const noticias = await peticionJSON(URL_NOTICIAS);   // GET: sin opciones
         if (!Array.isArray(noticias)) {
             throw new Error("La respuesta no es una lista de noticias");
         }
