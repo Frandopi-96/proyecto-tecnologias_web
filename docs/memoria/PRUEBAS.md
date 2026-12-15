@@ -249,4 +249,52 @@ con Node. Las pruebas de navegador (eventos, teclado, tema oscuro, ventana estre
 | C-X4 | Contraste de los colores de `estilo.css` | Texto AA (4,5:1) y elementos no textuales 3:1 | OK (corregido, ver INDICE.md) |
 
 ## D — Juego, ranking, galería y cookies (Paco)
-_Pendiente de rellenar._
+Páginas y ficheros: juego (`partials/juego.php`, `js/juego.js`, `css/juego.css`), puntuación y
+ranking (`js/puntuacion.js`, `api/guardar_puntuacion.php`, `partials/ranking.php`, `api/ranking.php`),
+galería (`partials/galeria.php`, `js/galeria.js`, `css/galeria.css`) y cookies (`partials/cookies.php`,
+`js/cookies.js`, `css/cookies.css`, aviso en `partials/footer.php`).
+
+**Cómo se ha probado:** en Firefox, con las cuentas de cliente y gestor y sin sesión. Las pruebas de
+servidor se han hecho llamando a la API con `fetch` desde la consola, **sin pasar por el formulario
+ni por su JavaScript**, para comprobar que PHP también valida. Los datos se han mirado en phpMyAdmin
+y al terminar se borraron las puntuaciones de prueba.
+
+### Anónimo (sin sesión)
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| D-A1 | Entrar por primera vez | Sale el aviso de cookies; al aceptarlo desaparece y no vuelve a salir | OK |
+| D-A2 | Abrir «Política de cookies» desde el pie | Tabla con la cookie de sesión y lo guardado en `localStorage` | OK |
+| D-A3 | Abrir el Juego y pulsar «Empezar» | Cuenta atrás de 20 s; la entrada cambia de sitio cada 2 s; acertar suma un punto | OK |
+| D-A4 | Dejar que se acabe el tiempo | «¡Fin de la partida!» y los puntos en su campo | OK |
+| D-A5 | Guardar sin jugar o con el nombre vacío | «Juega una partida antes de guardar» / error junto al nombre; no se envía | OK |
+| D-A6 | Guardar con nombre | «Puntuación guardada»; `cliente_id` NULL; el ranking se actualiza sin recargar | OK |
+| D-A7 | Llamar a `api/guardar_puntuacion.php` con puntos «abc» o 500, nombre vacío o de 31 caracteres | 400 con «La puntuación no es válida» / «El nombre debe tener entre 1 y 30 caracteres»; no se guarda nada | OK |
+| D-A8 | Llamar a `api/guardar_puntuacion.php` con GET | 405 | OK |
+| D-A9 | Guardar el nombre `<b>x</b>` | En el ranking se ve el texto tal cual, sin negrita | OK |
+| D-A10 | Abrir la Galería | Imagen con su pie «(1 de 8)»; cambia sola cada 4 s y tras la última vuelve a la primera | OK |
+| D-A11 | Pulsar «Anterior», «Siguiente» y «Pausa» | Cambia la imagen; «Pausa» la para y pasa a «Reanudar» | OK |
+| D-A12 | Cambiar la URL de la API REST por una que no existe | «No se ha podido cargar la galería: HTTP 404» | OK (simulado) |
+
+### Cliente
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| D-C1 | Abrir el Juego | El nombre ya sale escrito con su usuario | OK |
+| D-C2 | Guardar una puntuación | La fila tiene en `cliente_id` el id del cliente (phpMyAdmin) | OK |
+
+### Gestor
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| D-G1 | Jugar, guardar y abrir la Galería | Funciona igual; la fila tiene el id del gestor | OK |
+
+### Eventos del DOM (navegador)
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| D-E1 | Mover el ratón y hacer clic en el canvas (`mousemove`, `click`) | La mira sigue al ratón y el clic dispara | OK |
+| D-E2 | Bloquear la imagen de fondo del juego (evento `error`) | Sale un fondo liso y el juego funciona | OK (corregido, ver INDICE.md) |
+| D-E3 | Escribir y borrar el nombre (`input`) | El error aparece y desaparece al momento | OK |
+
+### Accesibilidad (navegador)
+| Nº | Qué se hace | Resultado esperado | Resultado |
+|---|---|---|---|
+| D-X1 | Llegar al canvas con Tab y jugar con flechas y Espacio/Enter | Se ve el foco; la mira se mueve y dispara sin desplazar la página | OK (corregido, ver INDICE.md) |
+| D-X2 | Tema oscuro (Mi perfil) en el juego, ranking, galería y cookies | Todo se lee bien | OK |
