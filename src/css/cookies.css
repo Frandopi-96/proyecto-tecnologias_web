@@ -4,8 +4,17 @@
  * @author Paco (persona D)
  */
 
+/* Fijo abajo de la ventana y a todo el ancho (Tema 1, «Posición de cajas: position»):
+   position: fixed lo saca del flujo de la página, así se ve nada más entrar sin bajar
+   hasta el final y no queda metido en la rejilla de dos columnas de <body> (estilo.css).
+   Antes salía debajo del pie y solo en la columna izquierda. */
 .aviso-cookies {
-    margin-top: 1em;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;   /* por encima del contenido de la página */
+    margin: 0;
     padding: 1em;
     background-color: var(--color-primario-oscuro);
     /* --color-fondo es el texto claro sobre granate (como en los botones) y el
