@@ -5,7 +5,11 @@ Todo sigue el **Tema 2** (cookies, sesiones, control de acceso y PDO) y el **bol
 > Indicación de la profesora: guardar usuarios y contraseñas en la **BD de WordPress**.
 > Lo hacemos así: conectamos con PDO a la BD que creamos para WordPress (`wp_alxxxx`) y creamos
 > en ella **nuestras propias tablas** con prefijo `portal_` (no tocamos las tablas `wp_` de WordPress).
-> Pendiente de confirmar con la profesora (tarea de B).
+>
+> **Confirmado con la profesora** (issue #31, 1 de diciembre de 2026): la base de datos se hace
+> **como en los seminarios** (Seminario 1: XAMPP; Seminario 2: WordPress). Es decir, la BD `wp_alxxxx`
+> y el usuario `alxxxx` que se crean en phpMyAdmin para WordPress (`docs/INSTALACION.md`, apartado 2).
+> Es lo que ya usamos, así que no hay que cambiar nada.
 
 ## 1. Conexión (persona A) — como `gestion_BD.php` + `portalBD.php` del Tema 2
 `src/includedb/gestion_BD.php` (cada uno el suyo, no se sube; plantilla en `gestion_BD.example.php`):
@@ -141,7 +145,6 @@ echo json_encode($datos);
 | `clientes.php` | A | Clientes (solo gestor) |
 | `actos.php` | B | Actos con sus plazas libres (próximos primero). Filtros opcionales: `?desde=AAAA-MM-DD&hasta=AAAA-MM-DD&lugar=texto` |
 | `borrar_acto.php` | B | Borra un acto (solo gestor, POST con `FormData`). No borra los que tienen entradas vendidas (409) |
-| `ventas.php` | B | Entradas vendidas por acto (solo gestor), para el gráfico |
 | `mis_entradas.php` | C | Entradas del cliente con sesión |
 | `guardar_puntuacion.php` | D | Guarda una puntuación (POST con `FormData`) |
 | `ranking.php` | D | 10 mejores puntuaciones |

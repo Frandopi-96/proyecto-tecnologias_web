@@ -29,9 +29,11 @@ Tareas concretas: **tablero** de GitHub ("Portal cultural"), agrupadas por perso
 ### B — Actos (gestor)
 | | |
 |---|---|
-| **PHP** | `instalar.php` (crea las 4 tablas con PDO + actos de ejemplo), alta / modificación / borrado de actos, `api/actos.php` (filtros fecha y lugar), `api/ventas.php` |
-| **HTML/CSS** | Página Qui som, formulario de actos, listado y filtros, zona del gráfico |
-| **JS** | Validación del formulario, confirmación antes de borrar, búsqueda con `fetch` sin recargar, gráfico de barras en Canvas con los datos de `ventas.php` |
+| **PHP** | `instalar.php` (crea las 4 tablas con PDO + actos de ejemplo), alta / modificación / borrado de actos, `api/actos.php` (filtros fecha y lugar), `api/borrar_acto.php` |
+| **HTML/CSS** | Página Qui som, formulario de actos, listado y filtros |
+| **JS** | Validación del formulario, confirmación antes de borrar, búsqueda con `fetch` sin recargar |
+
+El gráfico de ventas en Canvas (`api/ventas.php`) se descartó por decisión del grupo (issue #33).
 
 ### C — Entradas y diseño
 | | |
