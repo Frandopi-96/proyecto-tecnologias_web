@@ -68,8 +68,6 @@ $permisos = [
     // Parte B: alta y modificación de actos
     "form_acto"    => "gestor",
     "guardar_acto" => "gestor",
-    // Cada parte añade aquí sus acciones, p. ej.:
-    // "form_acto"   => "gestor",
 ];
 if (array_key_exists($action, $permisos) && !tiene_acceso($permisos[$action])) {
     if ($permisos[$action] == "anonimo") {
