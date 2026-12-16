@@ -14,7 +14,7 @@ Basado en los Seminarios 1 y 2 y en el Tema 2 (apartado 9, PDO). Ejemplos con XA
 3. Copia `wp-config-sample.php` como `wp-config.php` y rellena `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`.
 4. Abre <http://localhost/EI1036_42/wordpress/> y completa la instalación.
 5. Para el aside y la galería (API REST, Tema 4), desde el escritorio de WordPress:
-   - Crea 3-4 **entradas** (noticias culturales).
+   - Crea las **3 entradas** de la tabla «Noticias del aside» (abajo), cada una con su **imagen destacada**.
    - Sube a Medios las **8 imágenes de la galería** que están en `src/media/galeria/`, cada una
      con su **texto alternativo** (tabla de abajo). Así todos veis la misma galería.
      Antes, deja que Apache pueda guardarlas:
@@ -37,8 +37,17 @@ Fotos de Unsplash (licencia Unsplash: uso gratuito). Citarlas en la bibliografí
 | `danza.jpg` | Bailarina de ballet | Hudson Hintze | <https://unsplash.com/es/fotos/fotografia-de-bailarina-bailando-pzgn0feLJwg> |
 | `cine.jpg` | Sala de cine vacía con pantalla | Peter Herrmann | <https://unsplash.com/es/fotos/sala-de-cine-vintage-vacia-con-pantalla-R5afJZi-NvY> |
 | `cantante.jpg` | Cantante con micrófono en un concierto | Austin Neill | <https://unsplash.com/es/fotos/persona-que-sostiene-el-microfono-kd5OtJ-ubIE> |
-| `cuentacuentos.jpg` | Libros infantiles al lado de un peluche | kaboompics | <Foto de kaboompics de Pexels: https://www.pexels.com/es-es/foto/libros-oso-de-peluche-osito-de-peluche-juguetes-4887203/> |
 
+
+### Noticias del aside
+El aside muestra el título, la fecha y la imagen destacada de las 3 últimas entradas. Las imágenes
+están en `src/media/galeria/` (las dos primeras) y en `src/media/noticias/`.
+
+| Título de la entrada | Imagen destacada | Texto alternativo | Autor y original |
+|---|---|---|---|
+| Vuelve el ciclo de cine clásico con «Casablanca» | `galeria/cine.jpg` | Sala de cine vacía con pantalla | (tabla de la galería) |
+| «La casa de Bernarda Alba» llega en enero | `galeria/opera.jpg` | Escenario de ópera con decoración dorada | (tabla de la galería) |
+| Cuentacuentos de invierno para toda la familia | `noticias/cuentacuentos.jpg` | Libros infantiles al lado de un peluche | kaboompics (Pexels, licencia Pexels): <https://www.pexels.com/es-es/foto/libros-oso-de-peluche-osito-de-peluche-juguetes-4887203/> |
 
 ### Dónde tiene que estar WordPress
 El aside y la galería piden los datos con la ruta relativa `../../wordpress/` desde `src/`:
