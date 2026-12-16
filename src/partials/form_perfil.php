@@ -88,15 +88,17 @@ $avatar = url_avatar();   // null si todavía no tiene
                 <p id="estado-avatar" role="status" aria-live="polite"></p>
             </div>
 
-            <figure class="avatar-actual">
-                <img id="avatar-guardado" width="100" height="100"
-                     src="<?php print(htmlspecialchars($avatar ?? "")); ?>"
-                     alt="Tu avatar guardado"<?php if ($avatar === null) print(" hidden"); ?>>
-                <figcaption id="sin-avatar"><?php
-                    print($avatar === null ? "Todavía no has guardado ningún avatar" : "Avatar guardado"); ?></figcaption>
+            <div class="avatar-actual">
+                <figure>
+                    <img id="avatar-guardado" width="100" height="100"
+                         src="<?php print(htmlspecialchars($avatar ?? "media/home/generico.svg")); ?>"
+                         alt="Tu avatar guardado"<?php if ($avatar === null) print(" hidden"); ?>>
+                    <figcaption id="sin-avatar"><?php
+                        print($avatar === null ? "Todavía no has guardado ningún avatar" : "Avatar guardado"); ?></figcaption>
+                </figure>
                 <!-- Carga el avatar guardado en el lienzo para seguir editándolo -->
                 <button type="button" id="editar-avatar"<?php if ($avatar === null) print(" disabled"); ?>>Editar mi avatar</button>
-            </figure>
+            </div>
         </div>
     </section>
 </section>
