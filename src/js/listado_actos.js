@@ -7,40 +7,11 @@
  * muestra como texto y no se ejecuta.
  * Mensajes en #estado-actos: cargando, cuántos actos hay, lista vacía o error.
  *
- * Errores (Tema 4, "¿Cuándo se rechaza la promesa de fetch?"):
- *   - Un 404 o un 500 es una respuesta válida: la promesa se cumple, así que hay que
- *     mirar respuesta.ok y lanzar nosotros el error (throw new Error).
- *   - Si no hay respuesta (servidor caído, sin red), fetch se rechaza con un TypeError.
- *
- * Enlaces de cada tarjeta según quién mira (data-rol de la <section>, lo pone PHP):
- *   - con sesión (client o gestor): "Comprar" -> form_compra con ?acto=<id>, si el acto
- *     no se ha celebrado y quedan plazas (el formulario de compra sale con ese acto elegido);
- *   - sin sesión: "Inicia sesión para comprar" -> login;
- *   - gestor: además, "Modificar" -> form_acto con ?id=<id> (issue #10) y el botón
- *     "Borrar" (issue #11).
- * Ocultar un enlace no da seguridad: los permisos los comprueba portal.php ($permisos).
- *
  * Borrar (issue #11): al pulsar el botón (evento click) se pide confirmación con confirm(),
- * como en el listado de B3. Si se acepta, fetch envía el id por POST en un FormData a
- * api/borrar_acto.php (Tema 4: "Fetch con FormData"); PHP lo recibe en $_POST como si
- * viniera de un formulario. Después se vuelve a cargar la lista con el mensaje del servidor,
- * sin recargar la página. Si no se puede borrar (por ejemplo, tiene entradas vendidas),
- * se muestra el motivo que envía el servidor.
+ * como en el listado de B3. 
  *
- * Búsqueda (issue #13): el formulario #filtros-actos (desde, hasta y lugar) no se envía.
- * Sus eventos vuelven a pedir la lista con los filtros en la URL del fetch
- * (api/actos.php?desde=...&hasta=...&lugar=...), sin recargar la página:
- *   - "change" en las fechas: se busca en cuanto se elige el día;
- *   - "input" en el lugar: se espera a que se deje de escribir (ESPERA_LUGAR ms, con
- *     setTimeout/clearTimeout, Tema 4) para no hacer una petición por cada letra;
- *   - "submit" (Enter): se cancela el envío con preventDefault y se busca ya;
- *   - "reset" (Quitar filtros): se vacían los campos y se lista todo otra vez.
- * Si llegan respuestas desordenadas (una petición antigua tarda más que una nueva), solo
- * se pinta la de la última petición: cada una lleva un número y se descartan las viejas.
- *
- * Las fechas, el precio y la imagen llegan ya preparados desde PHP: aquí solo se pintan.
- * Se carga en el <head> con defer: cuando se ejecuta, el DOM ya existe.
- *
+ * Búsqueda (issue #13): el formulario #filtros-actos (desde, hasta y lugar) no se envía. *
+ 
  * @author Jeremy (persona B)
  */
 

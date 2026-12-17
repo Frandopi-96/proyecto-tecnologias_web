@@ -79,7 +79,6 @@ if (form !== null) {
             return "";
         },
         imagen: () => {
-            // files: lista de ficheros elegidos (como en canvas_File.js de B4)
             if (form.imagen.files.length === 0) {
                 // required solo en el alta o si el acto no tiene imagen; si no, se conserva la actual
                 return form.imagen.required ? "Elige una imagen" : "";
@@ -178,11 +177,7 @@ if (form !== null) {
         }
     }
 
-    // Al elegir un fichero (evento "change", como en canvas_File.js de B4). Solo se
-    // muestra si pasa la regla de la imagen (PNG o JPEG de hasta 2 MB); si no, el canvas
-    // se queda vacío y el error ya sale junto al campo (lo escribe el evento "input").
-    // FileReader lee el fichero en el navegador, sin enviarlo: readAsDataURL lo convierte
-    // en un texto "data:image/png;base64,..." que sirve como src de una imagen.
+   
     form.imagen.addEventListener("change", () => {
         if (form.imagen.files.length === 0) {
             mostrarImagenActual();   // se ha cancelado la elección del fichero

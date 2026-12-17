@@ -101,12 +101,8 @@ function hora_valida($hora)
     return (int) $partes[0] <= 23 && (int) $partes[1] <= 59;
 }
 
-/**
- * Guarda el mensaje de éxito en la sesión y redirige al listado de actos (Tema 2: redirección).
- * header("Location: ...") solo funciona si todavía no se ha impreso nada: por eso actos.php
- * se ejecuta en portal.php antes de cargar header.php. exit termina aquí la petición.
- * portal.php lee $_SESSION["exito_msg"] en la página siguiente, lo muestra una vez y lo borra.
- */
+// Guarda el mensaje de éxito en la sesión y redirige al listado de actos (Tema 2: redirección).
+
 function volver_al_listado($mensaje)
 {
     $_SESSION["exito_msg"] = $mensaje;
@@ -118,7 +114,7 @@ $acto = acto_vacio();
 $vendidas = 0;
 $central = "/partials/form_acto.php";   // por defecto se muestra el formulario
 
-// ---------- ¿Alta o modificación? ----------
+// Se distingue entre alta o modificación
 // El id llega en la URL (enlace "Modificar": ?id=N) o en el campo oculto del formulario.
 // Sin id es un alta. Con id se carga el acto de la BD: si no existe, se vuelve a la portada.
 $id = $_POST["id"] ?? $_GET["id"] ?? "";
@@ -144,7 +140,7 @@ if ($id !== "") {
     }
 }
 
-// ---------- Formulario enviado: validar y guardar ----------
+// Formulario enviado: Validar y guardar
 if ($action == "guardar_acto" && $_SERVER["REQUEST_METHOD"] === "POST" && count($error_msg) == 0) {
 
     // 1. Recoger lo que ha escrito el gestor. Se guarda en $acto para que, si hay
@@ -286,7 +282,7 @@ if ($action == "guardar_acto" && $_SERVER["REQUEST_METHOD"] === "POST" && count(
                     }
                 }
                 if (count($error_msg) == 0) {
-                    array_push($datos, $ruta, $acto["id"]);   // los dos últimos ? del UPDATE
+                    array_push($datos, $ruta, $acto["id"]);  
                     $consulta = $pdo->prepare("UPDATE portal_actos
                                                SET titulo = ?, descripcion = ?, fecha = ?, lugar = ?,
                                                    precio = ?, aforo = ?, imagen = ?
@@ -296,7 +292,7 @@ if ($action == "guardar_acto" && $_SERVER["REQUEST_METHOD"] === "POST" && count(
                 }
             }
         } catch (PDOException $e) {
-            // No se muestra $e->getMessage(): puede tener datos de la BD (como en conexion.php)
+            
             array_push($error_msg, "No se ha podido guardar el acto. Inténtalo más tarde");
         }
     }
